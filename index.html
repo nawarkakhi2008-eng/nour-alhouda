@@ -48,7 +48,7 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 .elabel{font-size:.74rem;font-weight:700;color:var(--m);margin-bottom:5px;display:block}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#fff;border-radius:15px;overflow:hidden;border:1px solid var(--b);display:flex;flex-direction:column}
-.thumb{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#fdf0f6,#f3e8ee);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px;text-align:center;overflow:hidden}
+.thumb{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#fdf0f6,#f3e8ee);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px;text-align:center;overflow:hidden;cursor:pointer}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
 .tag{position:absolute;top:7px;right:7px;background:rgba(184,29,101,.9);color:#fff;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:99px;z-index:3}
 .snav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.42);color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:.9rem;line-height:1;cursor:pointer;z-index:3;display:grid;place-items:center}
@@ -58,7 +58,7 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 .sdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.25);cursor:pointer}
 .sdot.active{background:#fff;transform:scale(1.2)}
 .cbody{padding:9px;display:flex;flex-direction:column;flex:1}
-.ctitle{font-size:.86rem;font-weight:800;margin-bottom:3px}
+.ctitle{font-size:.86rem;font-weight:800;margin-bottom:3px;cursor:pointer}
 .cmeta{font-size:.73rem;color:var(--m);margin-bottom:8px;flex:1}
 .acts{display:flex;gap:6px;margin-top:auto}
 .bwa{flex:1;background:var(--wa);color:#fff;border:none;border-radius:9px;padding:7px 5px;font-size:.75rem;font-weight:700;cursor:pointer;text-align:center}
@@ -73,6 +73,15 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 .nitem{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--m);font-size:.71rem;font-weight:700;cursor:pointer}
 .nitem.active{color:var(--p)}
 .empty{grid-column:1/-1;text-align:center;background:#fff;padding:24px 14px;border-radius:14px;border:1px dashed #d8d8df;color:var(--m);font-size:.85rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:999;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:18px;width:100%;max-width:460px;overflow:hidden;position:relative;max-height:92vh;display:flex;flex-direction:column}
+.modal-close{position:absolute;top:10px;left:10px;z-index:10;width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.modal-stage{width:100%;aspect-ratio:1/1;background:#111;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.modal-stage img{width:100%;height:100%;object-fit:contain}
+.modal-body{padding:13px}
+.modal-title{font-size:1rem;font-weight:800;color:var(--pd);margin-bottom:4px}
+.modal-desc{font-size:.8rem;color:var(--m);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -146,6 +155,18 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
   </section>
 </main>
 
+<div class="modal" id="productModal" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-stage" id="modalStage"></div>
+    <div class="modal-body">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="acts" id="modalActs"></div>
+    </div>
+  </div>
+</div>
+
 <nav class="bnav">
   <button type="button" class="nitem active" data-view="home" onclick="switchTab('home')"><span style="font-size:1.2rem">🏠</span><span>الرئيسية</span></button>
   <button type="button" class="nitem" data-view="store" onclick="switchTab('store')"><span style="font-size:1.2rem">🛍️</span><span>المتجر</span></button>
@@ -199,6 +220,7 @@ var FALLBACK_PRODUCTS=[
 ];
 var PRODUCTS=FALLBACK_PRODUCTS.slice();
 var slideIdx={};
+var activeModalKey=null;
 var favs=[];try{favs=JSON.parse(localStorage.getItem("nhs_favs")||"[]")}catch(e){}
 var st={main:"women",sub:"الكل",age:"الكل",type:"الكل",favs:favs};
 
@@ -343,11 +365,59 @@ function moveSlide(key,total,delta,ev){
   var cur=slideIdx[key]||0;
   slideIdx[key]=(cur+delta+total)%total;
   renderFeatured();renderStore();renderFavs();
+  if(activeModalKey===key)renderModalContent(key);
 }
 function setSlide(key,idx,ev){
   if(ev)ev.stopPropagation();
   slideIdx[key]=idx;
   renderFeatured();renderStore();renderFavs();
+  if(activeModalKey===key)renderModalContent(key);
+}
+function findProductByKey(key){
+  for(var i=0;i<PRODUCTS.length;i++){
+    var p=PRODUCTS[i];
+    for(var j=0;j<30;j++){
+      if(String(p.id)+"_"+j===key)return p;
+    }
+  }
+  return PRODUCTS[0]||null;
+}
+function openProductModal(key,ev){
+  if(ev)ev.stopPropagation();
+  activeModalKey=key;
+  renderModalContent(key);
+  var m=document.getElementById("productModal");
+  if(m)m.classList.add("open");
+}
+function closeModal(ev){
+  if(ev&&ev.target!==ev.currentTarget)return;
+  activeModalKey=null;
+  var m=document.getElementById("productModal");
+  if(m)m.classList.remove("open");
+}
+function renderModalContent(key){
+  var p=findProductByKey(key);
+  if(!p)return;
+  var imgs=getImages(p);
+  var cur=imgs.length?((slideIdx[key]||0)%imgs.length):0;
+  var saved=st.favs.indexOf(p.id)!==-1,wk=CATEGORIES[p.cat].waKey;
+  var tag=[p.sub,p.age,p.type].filter(Boolean).join(" • ");
+  var msg="مرحباً متجر نور الهدى صفوان، أود الاستفسار عن: "+p.title+" ("+tag+")";
+  var stage="";
+  if(imgs.length>0){
+    stage='<img src="'+imgs[cur]+'" alt="'+p.title.replace(/"/g,"")+'" onerror="this.style.display=\'none\'">';
+    if(imgs.length>1){
+      stage+='<button type="button" class="snav prev" onclick="moveSlide(\''+key+'\','+imgs.length+',-1,event)">‹</button>';
+      stage+='<button type="button" class="snav next" onclick="moveSlide(\''+key+'\','+imgs.length+',1,event)">›</button>';
+      stage+='<div class="sdots">'+imgs.map(function(_,i){return'<span class="sdot '+(i===cur?"active":"")+'" onclick="setSlide(\''+key+'\','+i+',event)"></span>'}).join("")+'</div>';
+    }
+  }else{
+    stage='<div style="font-size:3rem;color:#fff">'+p.emoji+'</div>';
+  }
+  document.getElementById("modalStage").innerHTML=stage;
+  document.getElementById("modalTitle").textContent=p.title;
+  document.getElementById("modalDesc").textContent=p.desc+(imgs.length>1?" • لون "+(cur+1)+" من "+imgs.length:"");
+  document.getElementById("modalActs").innerHTML='<button type="button" class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg.replace(/'/g,"\\'")+'\')">استفسار واتساب</button><button type="button" class="bfav '+(saved?"saved":"")+'" onclick="toggleFav(\''+String(p.id).replace(/'/g,"\\'")+'\')">♥</button>';
 }
 function cardHTML(p,idxInList){
   var key=String(p.id)+"_"+(idxInList||0);
@@ -367,13 +437,14 @@ function cardHTML(p,idxInList){
   }else{
     th='<div style="font-size:2.2rem">'+p.emoji+'</div><small style="color:var(--pd);font-weight:700">'+tag+'</small>';
   }
-  return'<div class="card"><div class="thumb"><span class="tag">'+p.sub+'</span>'+th+'</div><div class="cbody"><div class="ctitle">'+p.title+'</div><div class="cmeta">'+p.desc+'</div><div class="acts"><button type="button" class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg.replace(/'/g,"\\'")+'\')">استفسار واتساب</button><button type="button" class="bfav '+(saved?"saved":"")+'" onclick="toggleFav(\''+String(p.id).replace(/'/g,"\\'")+'\')">♥</button></div></div></div>';
+  return'<div class="card"><div class="thumb" onclick="openProductModal(\''+key+'\',event)"><span class="tag">'+p.sub+'</span>'+th+'</div><div class="cbody"><div class="ctitle" onclick="openProductModal(\''+key+'\',event)">'+p.title+'</div><div class="cmeta">'+p.desc+'</div><div class="acts"><button type="button" class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg.replace(/'/g,"\\'")+'\')">استفسار واتساب</button><button type="button" class="bfav '+(saved?"saved":"")+'" onclick="toggleFav(\''+String(p.id).replace(/'/g,"\\'")+'\')">♥</button></div></div></div>';
 }
 function toggleFav(id){
   var i=st.favs.indexOf(id);i!==-1?st.favs.splice(i,1):st.favs.push(id);
   try{localStorage.setItem("nhs_favs",JSON.stringify(st.favs))}catch(e){}
   document.getElementById("favCount").textContent=st.favs.length;
   renderFeatured();renderStore();renderFavs();
+  if(activeModalKey)renderModalContent(activeModalKey);
 }
 function renderFeatured(){
   var list=PRODUCTS.filter(function(p){return p.featured});
