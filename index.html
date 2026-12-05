@@ -48,9 +48,15 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 .elabel{font-size:.74rem;font-weight:700;color:var(--m);margin-bottom:5px;display:block}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#fff;border-radius:15px;overflow:hidden;border:1px solid var(--b);display:flex;flex-direction:column}
-.thumb{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#fdf0f6,#f3e8ee);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px;text-align:center}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;top:7px;right:7px;background:rgba(184,29,101,.9);color:#fff;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:99px;z-index:2}
+.thumb{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#fdf0f6,#f3e8ee);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px;text-align:center;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+.tag{position:absolute;top:7px;right:7px;background:rgba(184,29,101,.9);color:#fff;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:99px;z-index:3}
+.snav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.42);color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:.9rem;line-height:1;cursor:pointer;z-index:3;display:grid;place-items:center}
+.snav.prev{left:6px}
+.snav.next{right:6px}
+.sdots{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:4px;z-index:3}
+.sdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.25);cursor:pointer}
+.sdot.active{background:#fff;transform:scale(1.2)}
 .cbody{padding:9px;display:flex;flex-direction:column;flex:1}
 .ctitle{font-size:.86rem;font-weight:800;margin-bottom:3px}
 .cmeta{font-size:.73rem;color:var(--m);margin-bottom:8px;flex:1}
@@ -149,14 +155,19 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 
 <script>
 setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("hide")},900);
-var CONFIG={waWomen:"963968019682",waKids:"963982450217",waGeneral:"963993861646"};
+var CONFIG={
+  waWomen:"963968019682",
+  waKids:"963982450217",
+  waGeneral:"963993861646",
+  csvUrl:"https://docs.google.com/spreadsheets/d/1okctb3sgf0FjA4BIR6T1G_GLSEeRQQhYctquGzUpCpw/export?format=csv&gid=0"
+};
 var CATEGORIES={
   women:{waKey:"women",subs:["الكل","فساتين","كنزات","أطقم","إسدال","بيجامات","عبايات","مانطو / مانطيات","شالات","داخليات","تياب سهرة"]},
   men:{waKey:"general",subs:["الكل","بيجامات","داخلي"]},
   kids:{waKey:"kids",subs:["الكل","بناتي","ولادي","ديارة"],ages:["الكل","محير","وسط","بيبي"],girlTypes:["الكل","فساتين","أطقم","كنزات","بناطرين","داخلي"],boyTypes:["الكل","كنزات","بناطرين","أطقم","داخلي"]},
   linens:{waKey:"kids",subs:["الكل","شراشف","ملاحف","أطقم سرير","حرامات","مناشف","بشاكير"]}
 };
-var PRODUCTS=[
+var FALLBACK_PRODUCTS=[
   {id:1,cat:"women",sub:"فساتين",title:"فستان نسائي أنيق",desc:"قماش مريح وتصميم عصري",emoji:"👗",image:"",featured:true},
   {id:2,cat:"women",sub:"كنزات",title:"كنزة نسائية ناعمة",desc:"خامة ممتازة وألوان متعددة",emoji:"👚",image:""},
   {id:3,cat:"women",sub:"أطقم",title:"طقم نسائي متكامل",desc:"عملي وأنيق لجميع الأوقات",emoji:"🧥",image:"",featured:true},
@@ -186,8 +197,102 @@ var PRODUCTS=[
   {id:27,cat:"linens",sub:"مناشف",title:"مناشف قطنية عالية الامتصاص",desc:"نعومة فائقة وألوان متعددة",emoji:"🧖",image:""},
   {id:28,cat:"linens",sub:"بشاكير",title:"بشكير حمام فاخر",desc:"مقاس كبير وخامة قطنية ممتازة",emoji:"🛁",image:""}
 ];
+var PRODUCTS=FALLBACK_PRODUCTS.slice();
+var slideIdx={};
 var favs=[];try{favs=JSON.parse(localStorage.getItem("nhs_favs")||"[]")}catch(e){}
 var st={main:"women",sub:"الكل",age:"الكل",type:"الكل",favs:favs};
+
+function mapMainCat(raw){
+  var v=(raw||"").trim();
+  if(["women","نسائي","النسائي"].indexOf(v)!==-1)return"women";
+  if(["men","رجالي","الرجالي"].indexOf(v)!==-1)return"men";
+  if(["kids","أطفال","اطفال","أطفال وديارة","اطفال وديارة","ولادي","بناتي","ديارة"].indexOf(v)!==-1)return"kids";
+  if(["linens","بياضات","البياضات"].indexOf(v)!==-1)return"linens";
+  return"women";
+}
+function mapSubCat(mainCat,rawSub,rawMain){
+  var s=(rawSub||"").trim();
+  var m=(rawMain||"").trim();
+  if(mainCat==="women"&&s==="طقم")return"أطقم";
+  if(mainCat==="kids"){
+    if(["بناتي","ولادي","ديارة"].indexOf(s)!==-1)return s;
+    if(["بناتي","ولادي","ديارة"].indexOf(m)!==-1)return m;
+  }
+  return s||"الكل";
+}
+function parseCSV(text){
+  var rows=[],row=[],cur="",inQuotes=false;
+  for(var i=0;i<text.length;i++){
+    var ch=text[i],next=text[i+1];
+    if(inQuotes){
+      if(ch==='"'&&next==='"'){cur+='"';i++;}
+      else if(ch==='"'){inQuotes=false;}
+      else{cur+=ch;}
+    }else{
+      if(ch==='"'){inQuotes=true;}
+      else if(ch===','){row.push(cur);cur="";}
+      else if(ch==='\n'||ch==='\r'){
+        if(ch==='\r'&&next==='\n')i++;
+        row.push(cur);
+        if(row.some(function(c){return c.trim()!==""}))rows.push(row);
+        row=[];cur="";
+      }else{cur+=ch;}
+    }
+  }
+  if(cur.length>0||row.length>0){
+    row.push(cur);
+    if(row.some(function(c){return c.trim()!==""}))rows.push(row);
+  }
+  if(rows.length<2)return[];
+  var headers=rows[0].map(function(h){return h.replace(/^\uFEFF/,"").trim().toLowerCase()});
+  var iMain=headers.indexOf("main_category");
+  var iSub=headers.indexOf("sub_category");
+  var iName=headers.indexOf("name");
+  var iImg=headers.indexOf("image");
+  var list=[];
+  for(var r=1;r<rows.length;r++){
+    var cols=rows[r];
+    var rawMain=iMain!==-1?(cols[iMain]||"").trim():"";
+    var rawSub=iSub!==-1?(cols[iSub]||"").trim():"";
+    var name=iName!==-1?(cols[iName]||"").trim():"";
+    var img=iImg!==-1?(cols[iImg]||"").trim():"";
+    if(!name&&!img)continue;
+    var cat=mapMainCat(rawMain);
+    var sub=mapSubCat(cat,rawSub,rawMain);
+    var age="";
+    if(rawMain==="محير"||rawSub==="محير")age="محير";
+    else if(rawMain==="وسط"||rawSub==="وسط")age="وسط";
+    else if(rawMain==="بيبي"||rawSub==="بيبي")age="بيبي";
+    list.push({
+      id:"csv_"+r,
+      cat:cat,
+      sub:sub,
+      age:age,
+      type:"",
+      title:name||sub||"منتج جديد",
+      desc:[rawMain,rawSub].filter(Boolean).join(" • ")||"متوفر في متجر نور الهدى صفوان",
+      emoji:"🛍️",
+      image:img,
+      featured:r<=6
+    });
+  }
+  return list;
+}
+function loadCSV(){
+  if(!CONFIG.csvUrl)return;
+  fetch(CONFIG.csvUrl+"&_t="+Date.now())
+    .then(function(res){if(!res.ok)throw new Error("csv");return res.text();})
+    .then(function(txt){
+      var parsed=parseCSV(txt);
+      if(parsed.length>0){
+        PRODUCTS=parsed;
+        slideIdx={};
+        renderFeatured();renderStore();renderFavs();
+      }
+    })
+    .catch(function(){});
+}
+
 function switchTab(v){
   document.querySelectorAll(".view").forEach(function(el){el.classList.remove("active")});
   document.getElementById("view-"+v).classList.add("active");
@@ -198,7 +303,7 @@ function switchTab(v){
 function goCategory(c){selectMainCat(c);switchTab("store")}
 function selectMainCat(c){
   st.main=c;st.sub="الكل";st.age="الكل";st.type="الكل";
-  document.querySelectorAll(".tab").forEach(function(el){el.classList.toggle("active",el.dataset.cat===c)});
+  document.querySelectorAll(".tab").forEach(function(el){el.classList.toggle("active  document.querySelectorAll(".tab").forEach(function(el){el.classList.toggle("active",el.dataset.cat===c)});
   renderStore();
 }
 function renderBars(){
@@ -223,18 +328,46 @@ function renderStore(){
     if(st.sub!=="الكل"&&p.sub!==st.sub)return false;
     if(st.main==="kids"){
       if(st.age!=="الكل"&&p.age&&p.age!==st.age)return false;
-      if((st.sub==="بناتي"||st.sub==="ولادي")&&st.type!=="الكل"&&p.type!==st.type)return false;
+      if((st.sub==="بناتي"||st.sub==="ولادي")&&st.type!=="الكل"&&p.type&&p.type!==st.type)return false;
     }
     return true;
   });
   document.getElementById("storeGrid").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">لا توجد قطع معروضة ضمن هذا التحديد، راسلنا على واتساب للاستفسار.</div>';
 }
-function cardHTML(p){
+function getImages(p){
+  if(!p.image)return[];
+  return p.image.split("|").map(function(u){return u.trim()}).filter(Boolean);
+}
+function moveSlide(key,total,delta,ev){
+  if(ev)ev.stopPropagation();
+  var cur=slideIdx[key]||0;
+  slideIdx[key]=(cur+delta+total)%total;
+  renderFeatured();renderStore();renderFavs();
+}
+function setSlide(key,idx,ev){
+  if(ev)ev.stopPropagation();
+  slideIdx[key]=idx;
+  renderFeatured();renderStore();renderFavs();
+}
+function cardHTML(p,idxInList){
+  var key=String(p.id)+"_"+(idxInList||0);
+  var imgs=getImages(p);
+  var cur=imgs.length?((slideIdx[key]||0)%imgs.length):0;
   var saved=st.favs.indexOf(p.id)!==-1,wk=CATEGORIES[p.cat].waKey;
   var tag=[p.sub,p.age,p.type].filter(Boolean).join(" • ");
   var msg="مرحباً متجر نور الهدى صفوان، أود الاستفسار عن: "+p.title+" ("+tag+")";
-  var th=p.image?'<img src="'+p.image+'" onerror="this.style.display=\'none\'">':'<div style="font-size:2.2rem">'+p.emoji+'</div><small style="color:var(--pd);font-weight:700">'+tag+'</small>';
-  return'<div class="card"><div class="thumb"><span class="tag">'+p.sub+'</span>'+th+'</div><div class="cbody"><div class="ctitle">'+p.title+'</div><div class="cmeta">'+p.desc+'</div><div class="acts"><button class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg+'\')">استفسار واتساب</button><button class="bfav '+(saved?"saved":"")+'" onclick="toggleFav('+p.id+')">♥</button></div></div></div>';
+  var th="";
+  if(imgs.length>0){
+    th='<img src="'+imgs[cur]+'" alt="'+p.title.replace(/"/g,"")+'" onerror="this.style.display=\'none\'">';
+    if(imgs.length>1){
+      th+='<button type="button" class="snav prev" onclick="moveSlide(\''+key+'\','+imgs.length+',-1,event)">‹</button>';
+      th+='<button type="button" class="snav next" onclick="moveSlide(\''+key+'\','+imgs.length+',1,event)">›</button>';
+      th+='<div class="sdots">'+imgs.map(function(_,i){return'<span class="sdot '+(i===cur?"active":"")+'" onclick="setSlide(\''+key+'\','+i+',event)"></span>'}).join("")+'</div>';
+    }
+  }else{
+    th='<div style="font-size:2.2rem">'+p.emoji+'</div><small style="color:var(--pd);font-weight:700">'+tag+'</small>';
+  }
+  return'<div class="card"><div class="thumb"><span class="tag">'+p.sub+'</span>'+th+'</div><div class="cbody"><div class="ctitle">'+p.title+'</div><div class="cmeta">'+p.desc+'</div><div class="acts"><button class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg.replace(/'/g,"\\'")+'\')">استفسار واتساب</button><button class="bfav '+(saved?"saved":"")+'" onclick="toggleFav(\''+String(p.id).replace(/'/g,"\\'")+'\')">♥</button></div></div></div>';
 }
 function toggleFav(id){
   var i=st.favs.indexOf(id);i!==-1?st.favs.splice(i,1):st.favs.push(id);
@@ -242,16 +375,22 @@ function toggleFav(id){
   document.getElementById("favCount").textContent=st.favs.length;
   renderFeatured();renderStore();renderFavs();
 }
-function renderFeatured(){document.getElementById("featuredGrid").innerHTML=PRODUCTS.filter(function(p){return p.featured}).map(cardHTML).join("")}
+function renderFeatured(){
+  var list=PRODUCTS.filter(function(p){return p.featured});
+  document.getElementById("featuredGrid").innerHTML=list.map(function(p,i){return cardHTML(p,i)}).join("");
+}
 function renderFavs(){
   var list=PRODUCTS.filter(function(p){return st.favs.indexOf(p.id)!==-1});
-  document.getElementById("favGrid").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">لا توجد منتجات محفوظة بالمفضلة بعد.</div>';
+  document.getElementById("favGrid").innerHTML=list.length?list.map(function(p,i){return cardHTML(p,i)}).join(""):'<div class="empty">لا توجد منتجات محفوظة بالمفضلة بعد.</div>';
 }
 function openWhatsApp(wk,txt){
   var ph=wk==="women"?CONFIG.waWomen:(wk==="kids"?CONFIG.waKids:CONFIG.waGeneral);
   window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(txt),"_blank");
 }
 renderFeatured();renderStore();document.getElementById("favCount").textContent=st.favs.length;
+loadCSV();
 </script>
 </body>
 </html>
+
+                                                                        
