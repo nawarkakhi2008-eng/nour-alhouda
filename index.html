@@ -91,7 +91,7 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
       <span>حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
     </div>
   </div>
-  <button class="icon-btn" onclick="switchTab('contact')">♥<span class="badge" id="favCount">0</span></button>
+  <button type="button" class="icon-btn" onclick="switchTab('contact')">♥<span class="badge" id="favCount">0</span></button>
 </header>
 
 <main class="container">
@@ -114,10 +114,10 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 
   <section id="view-store" class="view">
     <div class="tabs">
-      <button class="tab active" data-cat="women" onclick="selectMainCat('women')">نسائي</button>
-      <button class="tab" data-cat="men" onclick="selectMainCat('men')">رجالي</button>
-      <button class="tab" data-cat="kids" onclick="selectMainCat('kids')">أطفال وديارة</button>
-      <button class="tab" data-cat="linens" onclick="selectMainCat('linens')">بياضات</button>
+      <button type="button" class="tab active" data-cat="women" onclick="selectMainCat('women')">نسائي</button>
+      <button type="button" class="tab" data-cat="men" onclick="selectMainCat('men')">رجالي</button>
+      <button type="button" class="tab" data-cat="kids" onclick="selectMainCat('kids')">أطفال وديارة</button>
+      <button type="button" class="tab" data-cat="linens" onclick="selectMainCat('linens')">بياضات</button>
     </div>
     <div class="scroll" id="subCatBar"></div>
     <div class="extra" id="kidsExtraBox" style="display:none">
@@ -131,9 +131,9 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 
   <section id="view-offers" class="view">
     <div class="stitle"><span>عروض وتشكيلات الموسم</span></div>
-    <div class="post"><small>✨ جديد المتجر</small><h4>تشكيلة النسائي والسهرات الجديدة</h4><p>أحدث موديلات الفساتين، الأطقم، المانطيات، الإسدالات، والبيجامات النسائية.</p><button class="bwa" style="padding:8px 16px" onclick="openWhatsApp('women','الاستفسار عن تشكيلة النسائي الجديدة')">استفسر عبر واتساب</button></div>
-    <div class="post"><small>🧸 قسم الأطفال والديارة</small><h4>تجهيزات الديارة وألبسة الولادي والبناتي</h4><p>تشكيلة واسعة لأعمار المحير والوسط والبيبي وأطقم الديارة الكاملة.</p><button class="bwa" style="padding:8px 16px" onclick="openWhatsApp('kids','الاستفسار عن قسم الأطفال والديارة')">استفسر عبر واتساب</button></div>
-    <div class="post"><small>🛏️ قسم البياضات</small><h4>أطقم السرير والشراشف والحرامات</h4><p>أجود أنواع الشراشف، الملاحف، أطقم السرير، الحرامات، المناشف والبشاكير.</p><button class="bwa" style="padding:8px 16px" onclick="openWhatsApp('kids','الاستفسار عن قسم البياضات')">استفسر عبر واتساب</button></div>
+    <div class="post"><small>✨ جديد المتجر</small><h4>تشكيلة النسائي والسهرات الجديدة</h4><p>أحدث موديلات الفساتين، الأطقم، المانطيات، الإسدالات، والبيجامات النسائية.</p><button type="button" class="bwa" style="padding:8px 16px" onclick="openWhatsApp('women','الاستفسار عن تشكيلة النسائي الجديدة')">استفسر عبر واتساب</button></div>
+    <div class="post"><small>🧸 قسم الأطفال والديارة</small><h4>تجهيزات الديارة وألبسة الولادي والبناتي</h4><p>تشكيلة واسعة لأعمار المحير والوسط والبيبي وأطقم الديارة الكاملة.</p><button type="button" class="bwa" style="padding:8px 16px" onclick="openWhatsApp('kids','الاستفسار عن قسم الأطفال والديارة')">استفسر عبر واتساب</button></div>
+    <div class="post"><small>🛏️ قسم البياضات</small><h4>أطقم السرير والشراشف والحرامات</h4><p>أجود أنواع الشراشف، الملاحف، أطقم السرير، الحرامات، المناشف والبشاكير.</p><button type="button" class="bwa" style="padding:8px 16px" onclick="openWhatsApp('kids','الاستفسار عن قسم البياضات')">استفسر عبر واتساب</button></div>
   </section>
 
   <section id="view-contact" class="view">
@@ -147,10 +147,10 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 </main>
 
 <nav class="bnav">
-  <button class="nitem active" data-view="home" onclick="switchTab('home')"><span style="font-size:1.2rem">🏠</span><span>الرئيسية</span></button>
-  <button class="nitem" data-view="store" onclick="switchTab('store')"><span style="font-size:1.2rem">🛍️</span><span>المتجر</span></button>
-  <button class="nitem" data-view="offers" onclick="switchTab('offers')"><span style="font-size:1.2rem">🏷️</span><span>العروض</span></button>
-  <button class="nitem" data-view="contact" onclick="switchTab('contact')"><span style="font-size:1.2rem">📞</span><span>تواصل معنا</span></button>
+  <button type="button" class="nitem active" data-view="home" onclick="switchTab('home')"><span style="font-size:1.2rem">🏠</span><span>الرئيسية</span></button>
+  <button type="button" class="nitem" data-view="store" onclick="switchTab('store')"><span style="font-size:1.2rem">🛍️</span><span>المتجر</span></button>
+  <button type="button" class="nitem" data-view="offers" onclick="switchTab('offers')"><span style="font-size:1.2rem">🏷️</span><span>العروض</span></button>
+  <button type="button" class="nitem" data-view="contact" onclick="switchTab('contact')"><span style="font-size:1.2rem">📞</span><span>تواصل معنا</span></button>
 </nav>
 
 <script>
@@ -278,7 +278,7 @@ function parseCSV(text){
   }
   return list;
 }
-function loadCSV(){
+  function loadCSV(){
   if(!CONFIG.csvUrl)return;
   fetch(CONFIG.csvUrl+"&_t="+Date.now())
     .then(function(res){if(!res.ok)throw new Error("csv");return res.text();})
@@ -292,10 +292,10 @@ function loadCSV(){
     })
     .catch(function(){});
 }
-
 function switchTab(v){
   document.querySelectorAll(".view").forEach(function(el){el.classList.remove("active")});
-  document.getElementById("view-"+v).classList.add("active");
+  var target=document.getElementById("view-"+v);
+  if(target)target.classList.add("active");
   document.querySelectorAll(".nitem").forEach(function(el){el.classList.toggle("active",el.dataset.view===v)});
   if(v==="contact")renderFavs();
   window.scrollTo(0,0);
@@ -303,21 +303,21 @@ function switchTab(v){
 function goCategory(c){selectMainCat(c);switchTab("store")}
 function selectMainCat(c){
   st.main=c;st.sub="الكل";st.age="الكل";st.type="الكل";
-  document.querySelectorAll(".tab").forEach(function(el){el.classList.toggle("active  document.querySelectorAll(".tab").forEach(function(el){el.classList.toggle("active",el.dataset.cat===c)});
+  document.querySelectorAll(".tab").forEach(function(el){el.classList.toggle("active",el.dataset.cat===c)});
   renderStore();
 }
 function renderBars(){
   var c=CATEGORIES[st.main];
-  document.getElementById("subCatBar").innerHTML=c.subs.map(function(s){return'<button class="chip '+(st.sub===s?"active":"")+'" onclick="st.sub=\''+s+'\';st.type=\'الكل\';renderStore()">'+s+'</button>'}).join("");
+  document.getElementById("subCatBar").innerHTML=c.subs.map(function(s){return'<button type="button" class="chip '+(st.sub===s?"active":"")+'" onclick="st.sub=\''+s+'\';st.type=\'الكل\';renderStore()">'+s+'</button>'}).join("");
   var box=document.getElementById("kidsExtraBox");
   if(st.main==="kids"){
     box.style.display="block";
-    document.getElementById("kidsAgeBar").innerHTML=c.ages.map(function(a){return'<button class="chip '+(st.age===a?"active":"")+'" onclick="st.age=\''+a+'\';renderStore()">'+a+'</button>'}).join("");
+    document.getElementById("kidsAgeBar").innerHTML=c.ages.map(function(a){return'<button type="button" class="chip '+(st.age===a?"active":"")+'" onclick="st.age=\''+a+'\';renderStore()">'+a+'</button>'}).join("");
     var tb=document.getElementById("kidsTypeBar"),tl=document.getElementById("kidsTypeLabel");
     if(st.sub==="بناتي"||st.sub==="ولادي"){
       tl.style.display="block";tb.style.display="flex";
       var list=st.sub==="بناتي"?c.girlTypes:c.boyTypes;
-      tb.innerHTML=list.map(function(t){return'<button class="chip '+(st.type===t?"active":"")+'" onclick="st.type=\''+t+'\';renderStore()">'+t+'</button>'}).join("");
+      tb.innerHTML=list.map(function(t){return'<button type="button" class="chip '+(st.type===t?"active":"")+'" onclick="st.type=\''+t+'\';renderStore()">'+t+'</button>'}).join("");
     }else{tl.style.display="none";tb.style.display="none"}
   }else box.style.display="none";
 }
@@ -367,7 +367,7 @@ function cardHTML(p,idxInList){
   }else{
     th='<div style="font-size:2.2rem">'+p.emoji+'</div><small style="color:var(--pd);font-weight:700">'+tag+'</small>';
   }
-  return'<div class="card"><div class="thumb"><span class="tag">'+p.sub+'</span>'+th+'</div><div class="cbody"><div class="ctitle">'+p.title+'</div><div class="cmeta">'+p.desc+'</div><div class="acts"><button class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg.replace(/'/g,"\\'")+'\')">استفسار واتساب</button><button class="bfav '+(saved?"saved":"")+'" onclick="toggleFav(\''+String(p.id).replace(/'/g,"\\'")+'\')">♥</button></div></div></div>';
+  return'<div class="card"><div class="thumb"><span class="tag">'+p.sub+'</span>'+th+'</div><div class="cbody"><div class="ctitle">'+p.title+'</div><div class="cmeta">'+p.desc+'</div><div class="acts"><button type="button" class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg.replace(/'/g,"\\'")+'\')">استفسار واتساب</button><button type="button" class="bfav '+(saved?"saved":"")+'" onclick="toggleFav(\''+String(p.id).replace(/'/g,"\\'")+'\')">♥</button></div></div></div>';
 }
 function toggleFav(id){
   var i=st.favs.indexOf(id);i!==-1?st.favs.splice(i,1):st.favs.push(id);
@@ -392,5 +392,3 @@ loadCSV();
 </script>
 </body>
 </html>
-
-                                                                        
