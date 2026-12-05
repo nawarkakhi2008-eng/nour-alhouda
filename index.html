@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d61c78" />
+  <title>نور الهدى صفوان | Nour Al-Houda Safwan</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --primary: #d61c78;
+      --primary-dark: #9e1056;
+      --gold: #d4a349;
+      --bg: #fff8fb;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --whatsapp: #1ea952;
+      --channel: #0f766e;
+      --insta: #c13584;
+      --facebook: #1877f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    header {
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ef 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 18px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(214, 28, 120, 0.08);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .logo-img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+    }
+
+    h1 { font-size: 1.25rem; color: var(--primary-dark); }
+    .sub-en { font-size: 0.85rem; color: var(--muted); direction: ltr; }
+    .location { font-size: 0.85rem; color: var(--text); margin-top: 4px; }
+
+    .install-bar {
+      margin-top: 10px;
+      display: none;
+      justify-content: center;
+    }
+
+    .install-btn {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 16px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #f2d4e2;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body { padding: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #ffe6f1;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .size-btn {
+      border: 1px solid #ddd;
+      background: #fafafa;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .size-btn.selected {
+      border-color: var(--primary);
+      background: #ffe6f1;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .actions {
+      padding: 0 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-wa { background: var(--whatsapp); }
+    .btn-fb { background: var(--facebook); }
+    .btn-ig { background: var(--insta); }
+    .btn-ch { background: var(--channel); }
+    .btn-alt { background: #374151; font-size: 0.8rem; padding: 7px 10px; }
+
+    .contact-box {
+      margin-top: 26px;
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .contact-box h2 { font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 12px; }
+    .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .contact-item { background: #fff8fb; padding: 12px; border-radius: 12px; font-size: 0.88rem; }
+    .contact-item a { color: var(--primary-dark); font-weight: 700; text-decoration: none; display: inline-block; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-row">
+      <img src="logo.jpg" alt="شعار نور الهدى صفوان" class="logo-img" />
+      <div>
+        <h1>نور الهدى صفوان</h1>
+        <div class="sub-en">Nour Al-Houda Safwan</div>
+      </div>
+    </div>
+    <div class="location">حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</div>
+    <div class="install-bar" id="installBar">
+      <button class="install-btn" id="installBtn">تثبيت التطبيق على الشاشة الرئيسية</button>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters">
+    <button class="chip active" data-cat="الكل">الكل</button>
+    <button class="chip" data-cat="نسائي">نسائي</button>
+    <button class="chip" data-cat="رجالي">رجالي</button>
+    <button class="chip" data-cat="أطفال">أطفال وديارة</button>
+    <button class="chip" data-cat="بياضات">بياضات</button>
+  </nav>
+
+  <main class="container">
+    <div class="grid" id="productsGrid"></div>
+
+    <section class="contact-box">
+      <h2>أرقام الفروع وصفحاتنا الرسمية</h2>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div><strong>فرع النسائي:</strong></div>
+          <a href="https://wa.me/963968019682" target="_blank">واتساب: 963968019682+</a>
+        </div>
+        <div class="contact-item">
+          <div><strong>فرع الرجالي والأطفال (والديارة والبياضات):</strong></div>
+          <a href="https://wa.me/963982450217" target="_blank">واتساب: 963982450217+</a>
+        </div>
+        <div class="contact-item">
+          <div><strong>الرقم العام للفرعين:</strong></div>
+          <a href="https://wa.me/963993861646" target="_blank">واتساب: 963993861646+</a>
+        </div>
+        <div class="contact-item">
+          <div><strong>قناة الواتساب:</strong></div>
+          <a href="https://whatsapp.com/channel/0029VaH2wsrElagq8hi4Dm2t" target="_blank">نور الهدى _صفوان</a>
+        </div>
+        <div class="contact-item">
+          <div><strong>صفحة فيسبوك:</strong></div>
+          <a href="https://www.facebook.com/share/1JJYkG19zD/" target="_blank">نور الهدى - صفوان</a>
+        </div>
+        <div class="contact-item">
+          <div><strong>إنستغرام الموحد:</strong></div>
+          <a href="https://www.instagram.com/nouralhoudasafwan?gwpx=MTZ4bndsNWtyd3F6Zw==" target="_blank">@nouralhoudasafwan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const NUMBERS = {
+      women: "963968019682",
+      menKids: "963982450217",
+      general: "963993861646"
+    };
+    const INSTA_URL = "https://www.instagram.com/nouralhoudasafwan?gwpx=MTZ4bndsNWtyd3F6Zw==";
+    const FB_URL = "https://www.facebook.com/share/1JJYkG19zD/";
+    const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029VaH2wsrElagq8hi4Dm2t";
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "تشكيلة أزياء نسائية جديدة",
+        category: "نسائي",
+        branch: "فرع النسائي",
+        wa: NUMBERS.women,
+        desc: "موديلات حديثة وخامات مريحة — تواصل للاستفسار عن التفاصيل والمقاسات.",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      },
+      {
+        id: 2,
+        name: "تشكيلة أزياء رجالية",
+        category: "رجالي",
+        branch: "فرع الرجالي والأطفال",
+        wa: NUMBERS.menKids,
+        desc: "ألبسة رجالية عملية وأنيقة — استفسر عن الموديلات والمقاسات المتوفرة.",
+        sizes: ["M", "L", "XL", "XXL"]
+      },
+      {
+        id: 3,
+        name: "ألبسة أطفال وديارة",
+        category: "أطفال",
+        branch: "فرع الرجالي والأطفال",
+        wa: NUMBERS.menKids,
+        desc: "ملابس أطفال وديارة مريحة وعملية — تواصل لتحديد العمر أو المقاس.",
+        sizes: ["2-4", "4-6", "6-8", "8-12", "ديارة"]
+      },
+      {
+        id: 4,
+        name: "بياضات منزلية",
+        category: "بياضات",
+        branch: "فرع الرجالي والأطفال",
+        wa: NUMBERS.menKids,
+        desc: "تشكيلة بياضات مرتبة — استفسر عن القياسات والألوان المتوفرة.",
+        sizes: ["مفرد", "مزدوج", "طقم كامل"]
+      }
+    ];
+
+    const selectedSizes = {};
+    let currentCat = "الكل";
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const list = currentCat === "الكل"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === currentCat);
+
+      grid.innerHTML = list.map(item => {
+        const chosenSize = selectedSizes[item.id] || item.sizes[0];
+        const msg = encodeURIComponent(
+          `مرحباً محل نور الهدى صفوان (${item.branch})\nأرغب بالاستفسار والطلب عن: ${item.name}\nالقسم: ${item.category}\nالمقاس/الخيار: ${chosenSize}`
+        );
+        const waLink = `https://wa.me/${item.wa}?text=${msg}`;
+        const generalWaLink = `https://wa.me/${NUMBERS.general}?text=${msg}`;
+
+        return `
+          <article class="card">
+            <div class="card-body">
+              <span class="badge">${item.category} • ${item.branch}</span>
+              <div class="title">${item.name}</div>
+              <div class="desc">${item.desc}</div>
+              <div class="sizes">
+                ${item.sizes.map(sz => `
+                  <button class="size-btn ${sz === chosenSize ? "selected" : ""}" onclick="pickSize(${item.id}, '${sz}')">${sz}</button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-wa" href="${waLink}" target="_blank">طلب / استفسار واتساب</a>
+              <a class="btn btn-ch" href="${WA_CHANNEL_URL}" target="_blank">قناة الواتساب</a>
+              <a class="btn btn-fb" href="${FB_URL}" target="_blank">تواصل عبر فيسبوك</a>
+              <a class="btn btn-ig" href="${INSTA_URL}" target="_blank">تواصل عبر إنستغرام</a>
+              <a class="btn btn-alt" href="${generalWaLink}" target="_blank">الرقم العام للفرعين</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function pickSize(id, size) {
+      selectedSizes[id] = size;
+      renderProducts();
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    let deferredPrompt;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBar").style.display = "flex";
+    });
+
+    document.getElementById("installBtn").addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBar").style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+
+    renderProducts();
+  </script>
+</body>
+                                                   </html>
+                                                   
