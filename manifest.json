@@ -9,16 +9,16 @@
   "theme_color": "#d61c78",
   "icons": [
     {
-      "src": "logo.jpg",
+      "src": "launchericon-192x192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
-      "src": "logo.jpg",
+      "src": "launchericon-512x512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ],
-  "id": "nour-alhouda-safwan ",
-  "description": "متجر نور الهدى صفوان للألبسة النسائية والرجالية وألبسة الأطفال والديارة والبياضات - حمص - تلبيسة - المشجر الجنوبي - مجمع السلام"
+  "id": "nour-alhouda-safwan",
+  "description": "متجر نور الهدى عنوان الألبسة النسائية والرجالية وألبسة الأطفال والولادة والبيجامات - حمص - الرستن - المحجر الجنوبي - مجمع السلام"
 }
