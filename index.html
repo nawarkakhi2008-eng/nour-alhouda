@@ -2,379 +2,727 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#d61c78" />
-  <title>نور الهدى صفوان | Nour Al-Houda Safwan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b81d65" />
+  <title>نور الهدى صفوان | للألبسة والبياضات</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #d61c78;
-      --primary-dark: #9e1056;
-      --gold: #d4a349;
-      --bg: #fff8fb;
+      --primary: #b81d65;
+      --primary-dark: #881249;
+      --primary-light: #fdf0f6;
+      --gold: #c89b3c;
+      --bg: #f6f6f8;
       --card: #ffffff;
       --text: #222222;
-      --muted: #666666;
-      --whatsapp: #1ea952;
-      --channel: #0f766e;
-      --insta: #c13584;
-      --facebook: #1877f2;
+      --muted: #6e6e77;
+      --border: #ececef;
+      --whatsapp: #1ea851;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
-
-    header {
-      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ef 100%);
-      border-bottom: 2px solid var(--gold);
-      padding: 18px 16px;
-      text-align: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 16px rgba(214, 28, 120, 0.08);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', sans-serif;
     }
 
-    .brand-row {
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 78px;
+      overflow-x: hidden;
+    }
+
+    /* شاشة الترحيب Splash Screen */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #fff5fa 0%, #ffffff 55%, #fdf2e9 100%);
+      z-index: 9999;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 8px;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-
-    .logo-img {
-      width: 58px;
-      height: 58px;
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    #splash img {
+      width: 145px;
+      height: 145px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--gold);
+      border: 4px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(184, 29, 101, 0.18);
+      margin-bottom: 18px;
+      animation: pulseLogo 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes pulseLogo {
+      from { transform: scale(0.97); }
+      to { transform: scale(1.03); }
+    }
+    #splash h1 {
+      color: var(--primary-dark);
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+    #splash p {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(136, 18, 73, 0.22);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f5d380;
       background: #fff;
     }
-
-    h1 { font-size: 1.25rem; color: var(--primary-dark); }
-    .sub-en { font-size: 0.85rem; color: var(--muted); direction: ltr; }
-    .location { font-size: 0.85rem; color: var(--text); margin-top: 4px; }
-
-    .install-bar {
-      margin-top: 10px;
-      display: none;
-      justify-content: center;
+    .brand-text h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
     }
-
-    .install-btn {
-      background: var(--gold);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.85rem;
+    .brand-text span {
+      font-size: 0.72rem;
+      opacity: 0.9;
+      display: block;
     }
-
-    .filters {
+    .top-actions {
       display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding: 14px 16px;
-      scrollbar-width: none;
     }
-    .filters::-webkit-scrollbar { display: none; }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
 
-    .chip {
-      border: 1.5px solid var(--primary);
-      background: #fff;
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* بانر الرئيسية */
+    .hero-card {
+      background: linear-gradient(135deg, #fff, var(--primary-light));
+      border: 1px solid #f3d2e2;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .hero-card h3 {
       color: var(--primary-dark);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .hero-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 6px 0 12px;
+    }
+    .location-pill {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #f0c2d8;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* شبكة الأقسام الرئيسية */
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 14px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    .main-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .main-cat-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
       cursor: pointer;
       transition: 0.2s;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
     }
-    .chip.active {
+    .main-cat-box:active {
+      transform: scale(0.97);
+    }
+    .main-cat-box .emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .main-cat-box h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .main-cat-box span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* تبويبات المتجر والفلاتر */
+    .store-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .store-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .store-tab.active {
       background: var(--primary);
       color: #fff;
     }
 
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 6px;
+    .sub-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+    .sub-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .chip {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
     }
 
-    .card {
+    .extra-filters {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .extra-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* شبكة المنتجات (كرتين جنب بعض) */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .product-card {
       background: var(--card);
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid #f2d4e2;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
     }
-
-    .card-body { padding: 14px; }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      background: #ffe6f1;
-      color: var(--primary-dark);
-      padding: 3px 10px;
-      border-radius: 999px;
+    .product-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(145deg, #fdf0f6, #f3e8ee);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 10px;
+      text-align: center;
+    }
+    .product-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-placeholder {
+      font-size: 2.3rem;
+      margin-bottom: 4px;
+    }
+    .thumb-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(184, 29, 101, 0.9);
+      color: #fff;
+      font-size: 0.68rem;
       font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      z-index: 2;
+    }
+    .product-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .product-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
       margin-bottom: 8px;
+      flex: 1;
     }
-    .title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-    .desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
-
-    .sizes {
+    .card-actions {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-top: auto;
     }
-    .size-btn {
-      border: 1px solid #ddd;
-      background: #fafafa;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .size-btn.selected {
-      border-color: var(--primary);
-      background: #ffe6f1;
-      color: var(--primary-dark);
+    .btn-wa-mini {
+      flex: 1;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 0.76rem;
       font-weight: 700;
-    }
-
-    .actions {
-      padding: 0 14px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .btn {
-      display: block;
+      cursor: pointer;
       text-align: center;
       text-decoration: none;
-      padding: 8px 12px;
+    }
+    .btn-fav {
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-wa { background: var(--whatsapp); }
-    .btn-fb { background: var(--facebook); }
-    .btn-ig { background: var(--insta); }
-    .btn-ch { background: var(--channel); }
-    .btn-alt { background: #374151; font-size: 0.8rem; padding: 7px 10px; }
-
-    .contact-box {
-      margin-top: 26px;
+      border: 1px solid var(--border);
       background: #fff;
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px;
+      color: #888;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
     }
-    .contact-box h2 { font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 12px; }
-    .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .contact-item { background: #fff8fb; padding: 12px; border-radius: 12px; font-size: 0.88rem; }
-    .contact-item a { color: var(--primary-dark); font-weight: 700; text-decoration: none; display: inline-block; margin-top: 4px; }
+    .btn-fav.saved {
+      color: #e11d48;
+      border-color: #fecdd3;
+      background: #fff1f2;
+    }
+
+    /* منشورات العروض */
+    .post-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .post-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .post-card h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .post-card p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    /* صفحة التواصل */
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .contact-btn.wa {
+      border-color: #bfe8ce;
+      background: #f3fcf6;
+      color: #126e34;
+    }
+
+    /* الشريط السفلي الثابت */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 0 8px;
+      z-index: 200;
+      box-shadow: 0 -3px 14px rgba(0,0,0,0.05);
+    }
+    .nav-item {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-item span.ico {
+      font-size: 1.25rem;
+    }
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: #fff;
+      padding: 28px 16px;
+      border-radius: 16px;
+      border: 1px dashed #d8d8df;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand-row">
-      <img src="logo.jpg" alt="شعار نور الهدى صفوان" class="logo-img" />
-      <div>
-        <h1>نور الهدى صفوان</h1>
-        <div class="sub-en">Nour Al-Houda Safwan</div>
+  <!-- شاشة الترحيب -->
+  <div id="splash">
+    <img src="logo.jpg" alt="نور الهدى صفوان" />
+    <h1>نور الهدى صفوان</h1>
+    <p>Nour Al-Houda Safwan</p>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpg" alt="الشعار" />
+      <div class="brand-text">
+        <h2>نور الهدى صفوان</h2>
+        <span>حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
       </div>
     </div>
-    <div class="location">حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</div>
-    <div class="install-bar" id="installBar">
-      <button class="install-btn" id="installBtn">تثبيت التطبيق على الشاشة الرئيسية</button>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="openFavorites()" title="المفضلة">
+        ♥
+        <span class="badge" id="favCount">0</span>
+      </button>
     </div>
   </header>
 
-  <nav class="filters" id="filters">
-    <button class="chip active" data-cat="الكل">الكل</button>
-    <button class="chip" data-cat="نسائي">نسائي</button>
-    <button class="chip" data-cat="رجالي">رجالي</button>
-    <button class="chip" data-cat="أطفال">أطفال وديارة</button>
-    <button class="chip" data-cat="بياضات">بياضات</button>
-  </nav>
-
   <main class="container">
-    <div class="grid" id="productsGrid"></div>
 
-    <section class="contact-box">
-      <h2>أرقام الفروع وصفحاتنا الرسمية</h2>
-      <div class="contact-list">
-        <div class="contact-item">
-          <div><strong>فرع النسائي:</strong></div>
-          <a href="https://wa.me/963968019682" target="_blank">واتساب: 963968019682+</a>
+    <!-- 1. الرئيسية -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <h3>أهلاً بكم في متجر نور الهدى صفوان</h3>
+        <p>تشكيلة متكاملة من الألبسة النسائية والرجالية وألبسة الأطفال والديارة والبياضات</p>
+        <span class="location-pill">📍 حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
+      </div>
+
+      <div class="section-title">
+        <span>تصفح حسب القسم</span>
+        <small style="color:var(--primary);cursor:pointer" onclick="switchTab('store')">عرض الكل ‹</small>
+      </div>
+
+      <div class="main-cats-grid">
+        <div class="main-cat-box" onclick="goCategory('women')">
+          <span class="emoji">👗</span>
+          <h4>نسائي</h4>
+          <span>فساتين، أطقم، مانطو، بيجامات...</span>
         </div>
-        <div class="contact-item">
-          <div><strong>فرع الرجالي والأطفال (والديارة والبياضات):</strong></div>
-          <a href="https://wa.me/963982450217" target="_blank">واتساب: 963982450217+</a>
+        <div class="main-cat-box" onclick="goCategory('men')">
+          <span class="emoji">👔</span>
+          <h4>رجالي</h4>
+          <span>بيجامات وداخلي رجالي</span>
         </div>
-        <div class="contact-item">
-          <div><strong>الرقم العام للفرعين:</strong></div>
-          <a href="https://wa.me/963993861646" target="_blank">واتساب: 963993861646+</a>
+        <div class="main-cat-box" onclick="goCategory('kids')">
+          <span class="emoji">🧸</span>
+          <h4>أطفال وديارة</h4>
+          <span>ولادي، بناتي، محير، وسط، بيبي</span>
         </div>
-        <div class="contact-item">
-          <div><strong>قناة الواتساب:</strong></div>
-          <a href="https://whatsapp.com/channel/0029VaH2wsrElagq8hi4Dm2t" target="_blank">نور الهدى _صفوان</a>
-        </div>
-        <div class="contact-item">
-          <div><strong>صفحة فيسبوك:</strong></div>
-          <a href="https://www.facebook.com/share/1JJYkG19zD/" target="_blank">نور الهدى - صفوان</a>
-        </div>
-        <div class="contact-item">
-          <div><strong>إنستغرام الموحد:</strong></div>
-          <a href="https://www.instagram.com/nouralhoudasafwan?gwpx=MTZ4bndsNWtyd3F6Zw==" target="_blank">@nouralhoudasafwan</a>
+        <div class="main-cat-box" onclick="goCategory('linens')">
+          <span class="emoji">🛏️</span>
+          <h4>بياضات</h4>
+          <span>شراشف، ملاحف، أطقم سرير، حرامات...</span>
         </div>
       </div>
+
+      <div class="section-title">
+        <span>وصل حديثاً</span>
+      </div>
+      <div class="products-grid" id="featuredGrid"></div>
     </section>
+
+    <!-- 2. المتجر والأقسام الفرعية -->
+    <section id="view-store" class="view">
+      <div class="store-tabs">
+        <button class="store-tab active" data-cat="women" onclick="selectMainCat('women')">نسائي</button>
+        <button class="store-tab" data-cat="men" onclick="selectMainCat('men')">رجالي</button>
+        <button class="store-tab" data-cat="kids" onclick="selectMainCat('kids')">أطفال وديارة</button>
+        <button class="store-tab" data-cat="linens" onclick="selectMainCat('linens')">بياضات</button>
+      </div>
+
+      <!-- التصنيفات الفرعية -->
+      <div class="sub-scroll" id="subCatBar"></div>
+
+      <!-- فلاتر إضافية خاصة بقسم الأطفال (العمر + النوع) -->
+      <div class="extra-filters" id="kidsExtraBox" style="display:none;">
+        <span class="extra-label">الفئة العمرية:</span>
+        <div class="sub-scroll" id="kidsAgeBar" style="padding-bottom:6px;"></div>
+        <span class="extra-label" id="kidsTypeLabel">نوع القطعة:</span>
+        <div class="sub-scroll" id="kidsTypeBar" style="padding-bottom:2px;"></div>
+      </div>
+
+      <div class="products-grid" id="storeGrid"></div>
+    </section>
+
+    <!-- 3. العروض والتحديثات -->
+    <section id="view-offers" class="view">
+      <div class="section-title"><span>عروض وتشكيلات الموسم</span></div>
+      <div class="post-card">
+        <div class="post-date">✨ جديد المتجر</div>
+        <h4>تشكيلة النسائي والسهرات الجديدة</h4>
+        <p>تتوفر لدينا أحدث موديلات الفساتين، الأطقم، المانطيات، الإسدالات، والبيجامات النسائية بمقاسات متنوعة.</p>
+        <a class="btn-wa-mini" style="display:inline-block;padding:8px 16px;" onclick="openWhatsApp('women', 'الاستفسار عن تشكيلة النسائي الجديدة')">استفسر عبر واتساب</a>
+      </div>
+      <div class="post-card">
+        <div class="post-date">🧸 قسم الأطفال والديارة</div>
+        <h4>تجهيزات الديارة وألبسة الولادي والبناتي</h4>
+        <p>تشكيلة واسعة لأعمار المحير والوسط والبيبي، بالإضافة إلى أطقم الديارة الكاملة للمواليد.</p>
+        <a class="btn-wa-mini" style="display:inline-block;padding:8px 16px;" onclick="openWhatsApp('kids', 'الاستفسار عن قسم الأطفال والديارة')">استفسر عبر واتساب</a>
+      </div>
+      <div class="post-card">
+        <div class="post-date">🛏️ قسم البياضات</div>
+        <h4>أطقم السرير والشراشف والحرامات</h4>
+        <p>أجود أنواع الشراشف، الملاحف، أطقم السرير، الحرامات، المناشف والبشاكير بألوان وتصاميم مميزة.</p>
+        <a class="btn-wa-mini" style="display:inline-block;padding:8px 16px;" onclick="openWhatsApp('kids', 'الاستفسار عن قسم البياضات')">استفسر عبر واتساب</a>
+      </div>
+    </section>
+
+    <!-- 4. تواصل معنا والمفضلة -->
+    <section id="view-contact" class="view">
+      <div class="section-title"><span>أرقام التواصل المباشر (واتساب)</span></div>
+
+      <a href="#" class="contact-btn wa" onclick="openWhatsApp('women', 'مرحباً، أود الاستفسار من فرع النسائي'); return false;">
+        <span>📱 واتساب فرع النسائي (0968019682)</span>
+        <span>مراسلة ‹</span>
+      </a>
+      <a href="#" class="contact-btn wa" onclick="openWhatsApp('kids', 'مرحباً، أود الاستفسار من فرع الأطفال'); return false;">
+        <span>📱 واتساب فرع الأطفال (0982450217)</span>
+        <span>مراسلة ‹</span>
+      </a>
+      <a href="#" class="contact-btn wa" onclick="openWhatsApp('general', 'مرحباً، أود الاستفسار من متجر نور الهدى صفوان'); return false;">
+        <span>📱 الرقم العام للفرعين (0993861646)</span>
+        <span>مراسلة ‹</span>
+      </a>
+
+      <div class="section-title"><span>تابعونا على مواقع التواصل</span></div>
+      <a id="linkWhatsappChannel" href="#" target="_blank" class="contact-btn">
+        <span>📢 قناة الواتساب الرسمية</span>
+        <span>انضمام ‹</span>
+      </a>
+      <a id="linkFacebook" href="#" target="_blank" class="contact-btn">
+        <span>🔵 صفحتنا على فيسبوك</span>
+        <span>زيارة ‹</span>
+      </a>
+      <a id="linkInstagram" href="#" target="_blank" class="contact-btn">
+        <span>🟣 حسابنا على إنستغرام</span>
+        <span>زيارة ‹</span>
+      </a>
+
+      <div class="section-title"><span>المنتجات المحفوظة بالمفضلة</span></div>
+      <div class="products-grid" id="favGrid"></div>
+    </section>
+
   </main>
 
+  <!-- الشريط السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home" onclick="switchTab('home')">
+      <span class="ico">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" data-view="store" onclick="switchTab('store')">
+      <span class="ico">🛍️</span>
+      <span>المتجر</span>
+    </button>
+    <button class="nav-item" data-view="offers" onclick="switchTab('offers')">
+      <span class="ico">🏷️</span>
+      <span>العروض</span>
+    </button>
+    <button class="nav-item" data-view="contact" onclick="switchTab('contact')">
+      <span class="ico">📞</span>
+      <span>تواصل معنا</span>
+    </button>
+  </nav>
+
   <script>
-    const NUMBERS = {
-      women: "963968019682",
-      menKids: "963982450217",
-      general: "963993861646"
+    const CONFIG = {
+      waWomen: "963968019682",
+      waKids: "963982450217",
+      waGeneral: "963993861646",
+      whatsappChannel: "https://whatsapp.com",
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com"
     };
-    const INSTA_URL = "https://www.instagram.com/nouralhoudasafwan?gwpx=MTZ4bndsNWtyd3F6Zw==";
-    const FB_URL = "https://www.facebook.com/share/1JJYkG19zD/";
-    const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029VaH2wsrElagq8hi4Dm2t";
 
-    const PRODUCTS = [
-      {
-        id: 1,
-        name: "تشكيلة أزياء نسائية جديدة",
-        category: "نسائي",
-        branch: "فرع النسائي",
-        wa: NUMBERS.women,
-        desc: "موديلات حديثة وخامات مريحة — تواصل للاستفسار عن التفاصيل والمقاسات.",
-        sizes: ["S", "M", "L", "XL", "XXL"]
+    document.getElementById("linkWhatsappChannel").href = CONFIG.whatsappChannel;
+    document.getElementById("linkFacebook").href = CONFIG.facebook;
+    document.getElementById("linkInstagram").href = CONFIG.instagram;
+
+    const CATEGORIES = {
+      women: {
+        label: "نسائي",
+        waKey: "women",
+        subs: [
+          "الكل",
+          "فساتين",
+          "كنزات",
+          "أطقم",
+          "إسدال",
+          "بيجامات",
+          "عبايات",
+          "مانطو / مانطيات",
+          "شالات",
+          "داخليات",
+          "تياب سهرة"
+        ]
       },
-      {
-        id: 2,
-        name: "تشكيلة أزياء رجالية",
-        category: "رجالي",
-        branch: "فرع الرجالي والأطفال",
-        wa: NUMBERS.menKids,
-        desc: "ألبسة رجالية عملية وأنيقة — استفسر عن الموديلات والمقاسات المتوفرة.",
-        sizes: ["M", "L", "XL", "XXL"]
+      men: {
+        label: "رجالي",
+        waKey: "general",
+        subs: ["الكل", "بيجامات", "داخلي"]
       },
-      {
-        id: 3,
-        name: "ألبسة أطفال وديارة",
-        category: "أطفال",
-        branch: "فرع الرجالي والأطفال",
-        wa: NUMBERS.menKids,
-        desc: "ملابس أطفال وديارة مريحة وعملية — تواصل لتحديد العمر أو المقاس.",
-        sizes: ["2-4", "4-6", "6-8", "8-12", "ديارة"]
-      },
-      {
-        id: 4,
-        name: "بياضات منزلية",
-        category: "بياضات",
-        branch: "فرع الرجالي والأطفال",
-        wa: NUMBERS.menKids,
-        desc: "تشكيلة بياضات مرتبة — استفسر عن القياسات والألوان المتوفرة.",
-        sizes: ["مفرد", "مزدوج", "طقم كامل"]
-      }
-    ];
-
-    const selectedSizes = {};
-    let currentCat = "الكل";
-
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      const list = currentCat === "الكل"
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.category === currentCat);
-
-      grid.innerHTML = list.map(item => {
-        const chosenSize = selectedSizes[item.id] || item.sizes[0];
-        const msg = encodeURIComponent(
-          `مرحباً محل نور الهدى صفوان (${item.branch})\nأرغب بالاستفسار والطلب عن: ${item.name}\nالقسم: ${item.category}\nالمقاس/الخيار: ${chosenSize}`
-        );
-        const waLink = `https://wa.me/${item.wa}?text=${msg}`;
-        const generalWaLink = `https://wa.me/${NUMBERS.general}?text=${msg}`;
-
-        return `
-          <article class="card">
-            <div class="card-body">
-              <span class="badge">${item.category} • ${item.branch}</span>
-              <div class="title">${item.name}</div>
-              <div class="desc">${item.desc}</div>
-              <div class="sizes">
-                ${item.sizes.map(sz => `
-                  <button class="size-btn ${sz === chosenSize ? "selected" : ""}" onclick="pickSize(${item.id}, '${sz}')">${sz}</button>
-                `).join("")}
-              </div>
-            </div>
-            <div class="actions">
-              <a class="btn btn-wa" href="${waLink}" target="_blank">طلب / استفسار واتساب</a>
-              <a class="btn btn-ch" href="${WA_CHANNEL_URL}" target="_blank">قناة الواتساب</a>
-              <a class="btn btn-fb" href="${FB_URL}" target="_blank">تواصل عبر فيسبوك</a>
-              <a class="btn btn-ig" href="${INSTA_URL}" target="_blank">تواصل عبر إنستغرام</a>
-              <a class="btn btn-alt" href="${generalWaLink}" target="_blank">الرقم العام للفرعين</a>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function pickSize(id, size) {
-      selectedSizes[id] = size;
-      renderProducts();
-    }
-
-    document.querySelectorAll(".chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-        currentCat = btn.dataset.cat;
-        renderProducts();
-      });
-    });
-
-    let deferredPrompt;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById("installBar").style.display = "flex";
-    });
-
-    document.getElementById("installBtn").addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById("installBar").style.display = "none";
-    });
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js");
-    }
-
-    renderProducts();
-  </script>
-</body>
-                                                   </html>
-                                                   
+      kids: {
+        label: "أطفال وديارة",
+        waKey: "kids",
+        subs: ["الكل", "بنات
