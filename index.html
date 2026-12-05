@@ -1,712 +1,257 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#b81d65" />
-  <title>نور الهدى صفوان | للألبسة والبياضات</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #b81d65;
-      --primary-dark: #881249;
-      --primary-light: #fdf0f6;
-      --gold: #c89b3c;
-      --bg: #f6f6f8;
-      --card: #ffffff;
-      --text: #222222;
-      --muted: #6e6e77;
-      --border: #ececef;
-      --whatsapp: #1ea851;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 78px;
-      overflow-x: hidden;
-    }
-
-    #splash {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(160deg, #fff5fa 0%, #ffffff 55%, #fdf2e9 100%);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-    #splash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    #splash img {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(184, 29, 101, 0.18);
-      margin-bottom: 16px;
-    }
-    #splash h1 {
-      color: var(--primary-dark);
-      font-size: 1.5rem;
-      font-weight: 800;
-    }
-    #splash p {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 3px 12px rgba(136, 18, 73, 0.22);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #f5d380;
-      background: #fff;
-    }
-    .brand-text h2 {
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .brand-text span {
-      font-size: 0.72rem;
-      opacity: 0.92;
-      display: block;
-    }
-    .top-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: none;
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      cursor: pointer;
-      position: relative;
-    }
-    .badge {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      background: var(--gold);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 800;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 99px;
-      display: grid;
-      place-items: center;
-      padding: 0 4px;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-    .view {
-      display: none;
-    }
-    .view.active {
-      display: block;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #fff, var(--primary-light));
-      border: 1px solid #f3d2e2;
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-    .hero-card h3 {
-      color: var(--primary-dark);
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-    .hero-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin: 6px 0 12px;
-    }
-    .location-pill {
-      display: inline-block;
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid #f0c2d8;
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .section-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin: 14px 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--text);
-    }
-    .main-cats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .main-cat-box {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 12px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
-    }
-    .main-cat-box .emoji {
-      font-size: 2rem;
-      display: block;
-      margin-bottom: 6px;
-    }
-    .main-cat-box h4 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-    .main-cat-box span {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .store-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: #fff;
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-    .store-tab {
-      border: none;
-      background: transparent;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .store-tab.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .sub-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 2px 10px;
-      scrollbar-width: none;
-    }
-    .sub-scroll::-webkit-scrollbar {
-      display: none;
-    }
-    .chip {
-      flex: 0 0 auto;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .chip.active {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .extra-filters {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-    }
-    .extra-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .product-card {
-      background: var(--card);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
-    }
-    .product-thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: linear-gradient(145deg, #fdf0f6, #f3e8ee);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 10px;
-      text-align: center;
-    }
-    .product-thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .thumb-placeholder {
-      font-size: 2.3rem;
-      margin-bottom: 4px;
-    }
-    .thumb-tag {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(184, 29, 101, 0.9);
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      z-index: 2;
-    }
-    .product-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .product-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-      line-height: 1.35;
-    }
-    .product-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      flex: 1;
-    }
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: auto;
-    }
-    .btn-wa-mini {
-      flex: 1;
-      background: var(--whatsapp);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-    .btn-fav {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #888;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    .btn-fav.saved {
-      color: #e11d48;
-      border-color: #fecdd3;
-      background: #fff1f2;
-    }
-
-    .post-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .post-date {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .post-card h4 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-    .post-card p {
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: #444;
-      margin-bottom: 10px;
-    }
-
-    .contact-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    .contact-btn.wa {
-      border-color: #bfe8ce;
-      background: #f3fcf6;
-      color: #126e34;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 0 8px;
-      z-index: 200;
-      box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.05);
-    }
-    .nav-item {
-      border: none;
-      background: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .nav-item span.ico {
-      font-size: 1.25rem;
-    }
-    .nav-item.active {
-      color: var(--primary);
-    }
-
-    .empty-box {
-      grid-column: 1 / -1;
-      text-align: center;
-      background: #fff;
-      padding: 28px 16px;
-      border-radius: 16px;
-      border: 1px dashed #d8d8df;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#b81d65">
+<title>نور الهدى صفوان | للألبسة والبياضات</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#b81d65;--pd:#881249;--pl:#fdf0f6;--g:#c89b3c;--bg:#f6f6f8;--t:#222;--m:#6e6e77;--b:#ececef;--wa:#1ea851}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t);padding-bottom:76px}
+@keyframes autoHide{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#fff5fa,#fff,#fdf2e9);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:autoHide 1.5s forwards}
+#splash.hide{display:none}
+#splash img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid var(--g);margin-bottom:14px}
+#splash h1{color:var(--pd);font-size:1.45rem}
+#splash p{color:var(--g);font-weight:700}
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f5d380;background:#fff}
+.brand h2{font-size:.98rem;line-height:1.2}
+.brand span{font-size:.7rem;opacity:.92;display:block}
+.icon-btn{background:rgba(255,255,255,.18);border:none;color:#fff;width:36px;height:36px;border-radius:50%;position:relative;font-size:1rem;cursor:pointer}
+.badge{position:absolute;top:-3px;right:-3px;background:var(--g);color:#fff;font-size:.65rem;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center}
+.container{max-width:680px;margin:0 auto;padding:12px}
+.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(135deg,#fff,var(--pl));border:1px solid #f3d2e2;border-radius:16px;padding:15px;text-align:center;margin-bottom:14px}
+.hero h3{color:var(--pd);font-size:1.1rem}
+.hero p{font-size:.83rem;color:var(--m);margin:6px 0 10px}
+.pill{display:inline-block;background:#fff;color:var(--p);border:1px solid #f0c2d8;padding:4px 12px;border-radius:99px;font-size:.76rem;font-weight:700}
+.stitle{font-size:.98rem;font-weight:800;margin:12px 0 9px;display:flex;justify-content:space-between;align-items:center}
+.cats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.cat-box{background:#fff;border:1.5px solid var(--b);border-radius:15px;padding:14px 10px;text-align:center;cursor:pointer}
+.cat-box .em{font-size:1.9rem;display:block;margin-bottom:5px}
+.cat-box h4{color:var(--pd);font-size:.95rem}
+.cat-box span{font-size:.73rem;color:var(--m)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#fff;padding:5px;border-radius:13px;border:1px solid var(--b);margin-bottom:9px}
+.tab{border:none;background:transparent;padding:8px 3px;border-radius:9px;font-size:.78rem;font-weight:700;color:var(--m);cursor:pointer}
+.tab.active{background:var(--p);color:#fff}
+.scroll{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 9px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#fff;border:1.5px solid var(--b);padding:5px 13px;border-radius:99px;font-size:.8rem;font-weight:700;cursor:pointer}
+.chip.active{background:var(--pl);border-color:var(--p);color:var(--pd)}
+.extra{background:#fff;border:1px solid var(--b);border-radius:12px;padding:8px;margin-bottom:9px}
+.elabel{font-size:.74rem;font-weight:700;color:var(--m);margin-bottom:5px;display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#fff;border-radius:15px;overflow:hidden;border:1px solid var(--b);display:flex;flex-direction:column}
+.thumb{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#fdf0f6,#f3e8ee);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px;text-align:center}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:7px;right:7px;background:rgba(184,29,101,.9);color:#fff;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:99px;z-index:2}
+.cbody{padding:9px;display:flex;flex-direction:column;flex:1}
+.ctitle{font-size:.86rem;font-weight:800;margin-bottom:3px}
+.cmeta{font-size:.73rem;color:var(--m);margin-bottom:8px;flex:1}
+.acts{display:flex;gap:6px;margin-top:auto}
+.bwa{flex:1;background:var(--wa);color:#fff;border:none;border-radius:9px;padding:7px 5px;font-size:.75rem;font-weight:700;cursor:pointer;text-align:center}
+.bfav{width:31px;height:31px;border-radius:9px;border:1px solid var(--b);background:#fff;color:#888;cursor:pointer}
+.bfav.saved{color:#e11d48;background:#fff1f2;border-color:#fecdd3}
+.post{background:#fff;border-radius:15px;padding:13px;border:1px solid var(--b);margin-bottom:10px}
+.post h4{color:var(--pd);margin:4px 0 6px}
+.post p{font-size:.83rem;color:#444;margin-bottom:9px}
+.cbtn{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid var(--b);border-radius:13px;padding:12px 14px;margin-bottom:9px;text-decoration:none;color:var(--t);font-weight:700;font-size:.88rem}
+.cbtn.wa{border-color:#bfe8ce;background:#f3fcf6;color:#126e34}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 0 8px;z-index:200}
+.nitem{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--m);font-size:.71rem;font-weight:700;cursor:pointer}
+.nitem.active{color:var(--p)}
+.empty{grid-column:1/-1;text-align:center;background:#fff;padding:24px 14px;border-radius:14px;border:1px dashed #d8d8df;color:var(--m);font-size:.85rem}
+</style>
 </head>
 <body>
 
-  <div id="splash">
-    <img src="logo.jpg" alt="نور الهدى صفوان" onerror="this.style.display='none'" />
-    <h1>نور الهدى صفوان</h1>
-    <p>Nour Al-Houda Safwan</p>
+<div id="splash">
+  <img src="logo.jpg" alt="نور الهدى صفوان" onerror="this.style.display='none'">
+  <h1>نور الهدى صفوان</h1>
+  <p>Nour Al-Houda Safwan</p>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="logo.jpg" alt="الشعار" onerror="this.style.display='none'">
+    <div>
+      <h2>نور الهدى صفوان</h2>
+      <span>حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
+    </div>
   </div>
+  <button class="icon-btn" onclick="switchTab('contact')">♥<span class="badge" id="favCount">0</span></button>
+</header>
 
-  <header class="topbar">
-    <div class="brand">
-      <img src="logo.jpg" alt="الشعار" onerror="this.style.display='none'" />
-      <div class="brand-text">
-        <h2>نور الهدى صفوان</h2>
-        <span>حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
-      </div>
+<main class="container">
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h3>أهلاً بكم في متجر نور الهدى صفوان</h3>
+      <p>تشكيلة متكاملة من الألبسة النسائية والرجالية وألبسة الأطفال والديارة والبياضات</p>
+      <span class="pill">📍 حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
     </div>
-    <div class="top-actions">
-      <button class="icon-btn" onclick="openFavorites()" title="المفضلة">
-        ♥
-        <span class="badge" id="favCount">0</span>
-      </button>
+    <div class="stitle"><span>تصفح حسب القسم</span><small style="color:var(--p);cursor:pointer" onclick="switchTab('store')">عرض الكل ‹</small></div>
+    <div class="cats-grid">
+      <div class="cat-box" onclick="goCategory('women')"><span class="em">👗</span><h4>نسائي</h4><span>فساتين، أطقم، مانطو، بيجامات...</span></div>
+      <div class="cat-box" onclick="goCategory('men')"><span class="em">👔</span><h4>رجالي</h4><span>بيجامات وداخلي رجالي</span></div>
+      <div class="cat-box" onclick="goCategory('kids')"><span class="em">🧸</span><h4>أطفال وديارة</h4><span>ولادي، بناتي، محير، وسط، بيبي</span></div>
+      <div class="cat-box" onclick="goCategory('linens')"><span class="em">🛏️</span><h4>بياضات</h4><span>شراشف، ملاحف، أطقم سرير، حرامات...</span></div>
     </div>
-  </header>
+    <div class="stitle"><span>وصل حديثاً</span></div>
+    <div class="grid" id="featuredGrid"></div>
+  </section>
 
-  <main class="container">
+  <section id="view-store" class="view">
+    <div class="tabs">
+      <button class="tab active" data-cat="women" onclick="selectMainCat('women')">نسائي</button>
+      <button class="tab" data-cat="men" onclick="selectMainCat('men')">رجالي</button>
+      <button class="tab" data-cat="kids" onclick="selectMainCat('kids')">أطفال وديارة</button>
+      <button class="tab" data-cat="linens" onclick="selectMainCat('linens')">بياضات</button>
+    </div>
+    <div class="scroll" id="subCatBar"></div>
+    <div class="extra" id="kidsExtraBox" style="display:none">
+      <span class="elabel">الفئة العمرية:</span>
+      <div class="scroll" id="kidsAgeBar"></div>
+      <span class="elabel" id="kidsTypeLabel">نوع القطعة:</span>
+      <div class="scroll" id="kidsTypeBar"></div>
+    </div>
+    <div class="grid" id="storeGrid"></div>
+  </section>
 
-    <section id="view-home" class="view active">
-      <div class="hero-card">
-        <h3>أهلاً بكم في متجر نور الهدى صفوان</h3>
-        <p>تشكيلة متكاملة من الألبسة النسائية والرجالية وألبسة الأطفال والديارة والبياضات</p>
-        <span class="location-pill">📍 حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
-      </div>
+  <section id="view-offers" class="view">
+    <div class="stitle"><span>عروض وتشكيلات الموسم</span></div>
+    <div class="post"><small>✨ جديد المتجر</small><h4>تشكيلة النسائي والسهرات الجديدة</h4><p>أحدث موديلات الفساتين، الأطقم، المانطيات، الإسدالات، والبيجامات النسائية.</p><button class="bwa" style="padding:8px 16px" onclick="openWhatsApp('women','الاستفسار عن تشكيلة النسائي الجديدة')">استفسر عبر واتساب</button></div>
+    <div class="post"><small>🧸 قسم الأطفال والديارة</small><h4>تجهيزات الديارة وألبسة الولادي والبناتي</h4><p>تشكيلة واسعة لأعمار المحير والوسط والبيبي وأطقم الديارة الكاملة.</p><button class="bwa" style="padding:8px 16px" onclick="openWhatsApp('kids','الاستفسار عن قسم الأطفال والديارة')">استفسر عبر واتساب</button></div>
+    <div class="post"><small>🛏️ قسم البياضات</small><h4>أطقم السرير والشراشف والحرامات</h4><p>أجود أنواع الشراشف، الملاحف، أطقم السرير، الحرامات، المناشف والبشاكير.</p><button class="bwa" style="padding:8px 16px" onclick="openWhatsApp('kids','الاستفسار عن قسم البياضات')">استفسر عبر واتساب</button></div>
+  </section>
 
-      <div class="section-title">
-        <span>تصفح حسب القسم</span>
-        <small style="color:var(--primary);cursor:pointer" onclick="switchTab('store')">عرض الكل ‹</small>
-      </div>
+  <section id="view-contact" class="view">
+    <div class="stitle"><span>أرقام التواصل المباشر (واتساب)</span></div>
+    <a href="#" class="cbtn wa" onclick="openWhatsApp('women','مرحباً، أود الاستفسار من فرع النسائي');return false"><span>📱 واتساب فرع النسائي (0968019682)</span><span>مراسلة ‹</span></a>
+    <a href="#" class="cbtn wa" onclick="openWhatsApp('kids','مرحباً، أود الاستفسار من فرع الأطفال');return false"><span>📱 واتساب فرع الأطفال (0982450217)</span><span>مراسلة ‹</span></a>
+    <a href="#" class="cbtn wa" onclick="openWhatsApp('general','مرحباً، أود الاستفسار من متجر نور الهدى صفوان');return false"><span>📱 الرقم العام للفرعين (0993861646)</span><span>مراسلة ‹</span></a>
+    <div class="stitle"><span>المنتجات المحفوظة بالمفضلة</span></div>
+    <div class="grid" id="favGrid"></div>
+  </section>
+</main>
 
-      <div class="main-cats-grid">
-        <div class="main-cat-box" onclick="goCategory('women')">
-          <span class="emoji">👗</span>
-          <h4>نسائي</h4>
-          <span>فساتين، أطقم، مانطو، بيجامات...</span>
-        </div>
-        <div class="main-cat-box" onclick="goCategory('men')">
-          <span class="emoji">👔</span>
-          <h4>رجالي</h4>
-          <span>بيجامات وداخلي رجالي</span>
-        </div>
-        <div class="main-cat-box" onclick="goCategory('kids')">
-          <span class="emoji">🧸</span>
-          <h4>أطفال وديارة</h4>
-          <span>ولادي، بناتي، محير، وسط، بيبي</span>
-        </div>
-        <div class="main-cat-box" onclick="goCategory('linens')">
-          <span class="emoji">🛏️</span>
-          <h4>بياضات</h4>
-          <span>شراشف، ملاحف، أطقم سرير، حرامات...</span>
-        </div>
-      </div>
+<nav class="bnav">
+  <button class="nitem active" data-view="home" onclick="switchTab('home')"><span style="font-size:1.2rem">🏠</span><span>الرئيسية</span></button>
+  <button class="nitem" data-view="store" onclick="switchTab('store')"><span style="font-size:1.2rem">🛍️</span><span>المتجر</span></button>
+  <button class="nitem" data-view="offers" onclick="switchTab('offers')"><span style="font-size:1.2rem">🏷️</span><span>العروض</span></button>
+  <button class="nitem" data-view="contact" onclick="switchTab('contact')"><span style="font-size:1.2rem">📞</span><span>تواصل معنا</span></button>
+</nav>
 
-      <div class="section-title">
-        <span>وصل حديثاً</span>
-      </div>
-      <div class="products-grid" id="featuredGrid"></div>
-    </section>
-
-    <section id="view-store" class="view">
-      <div class="store-tabs">
-        <button class="store-tab active" data-cat="women" onclick="selectMainCat('women')">نسائي</button>
-        <button class="store-tab" data-cat="men" onclick="selectMainCat('men')">رجالي</button>
-        <button class="store-tab" data-cat="kids" onclick="selectMainCat('kids')">أطفال وديارة</button>
-        <button class="store-tab" data-cat="linens" onclick="selectMainCat('linens')">بياضات</button>
-      </div>
-
-      <div class="sub-scroll" id="subCatBar"></div>
-
-      <div class="extra-filters" id="kidsExtraBox" style="display:none;">
-        <span class="extra-label">الفئة العمرية:</span>
-        <div class="sub-scroll" id="kidsAgeBar" style="padding-bottom:6px;"></div>
-        <span class="extra-label" id="kidsTypeLabel">نوع القطعة:</span>
-        <div class="sub-scroll" id="kidsTypeBar" style="padding-bottom:2px;"></div>
-      </div>
-
-      <div class="products-grid" id="storeGrid"></div>
-    </section>
-
-    <section id="view-offers" class="view">
-      <div class="section-title"><span>عروض وتشكيلات الموسم</span></div>
-      <div class="post-card">
-        <div class="post-date">✨ جديد المتجر</div>
-        <h4>تشكيلة النسائي والسهرات الجديدة</h4>
-        <p>تتوفر لدينا أحدث موديلات الفساتين، الأطقم، المانطيات، الإسدالات، والبيجامات النسائية بمقاسات متنوعة.</p>
-        <a class="btn-wa-mini" style="display:inline-block;padding:8px 16px;" onclick="openWhatsApp('women', 'الاستفسار عن تشكيلة النسائي الجديدة')">استفسر عبر واتساب</a>
-      </div>
-      <div class="post-card">
-        <div class="post-date">🧸 قسم الأطفال والديارة</div>
-        <h4>تجهيزات الديارة وألبسة الولادي والبناتي</h4>
-        <p>تشكيلة واسعة لأعمار المحير والوسط والبيبي، بالإضافة إلى أطقم الديارة الكاملة للمواليد.</p>
-        <a class="btn-wa-mini" style="display:inline-block;padding:8px 16px;" onclick="openWhatsApp('kids', 'الاستفسار عن قسم الأطفال والديارة')">استفسر عبر واتساب</a>
-      </div>
-      <div class="post-card">
-        <div class="post-date">🛏️ قسم البياضات</div>
-        <h4>أطقم السرير والشراشف والحرامات</h4>
-        <p>أجود أنواع الشراشف، الملاحف، أطقم السرير، الحرامات، المناشف والبشاكير بألوان وتصاميم مميزة.</p>
-        <a class="btn-wa-mini" style="display:inline-block;padding:8px 16px;" onclick="openWhatsApp('kids', 'الاستفسار عن قسم البياضات')">استفسر عبر واتساب</a>
-      </div>
-    </section>
-
-    <section id="view-contact" class="view">
-      <div class="section-title"><span>أرقام التواصل المباشر (واتساب)</span></div>
-
-      <a href="#" class="contact-btn wa" onclick="openWhatsApp('women', 'مرحباً، أود الاستفسار من فرع النسائي'); return false;">
-        <span>📱 واتساب فرع النسائي (0968019682)</span>
-        <span>مراسلة ‹</span>
-      </a>
-      <a href="#" class="contact-btn wa" onclick="openWhatsApp('kids', 'مرحباً، أود الاستفسار من فرع الأطفال'); return false;">
-        <span>📱 واتساب فرع الأطفال (0982450217)</span>
-        <span>مراسلة ‹</span>
-      </a>
-      <a href="#" class="contact-btn wa" onclick="openWhatsApp('general', 'مرحباً، أود الاستفسار من متجر نور الهدى صفوان'); return false;">
-        <span>📱 الرقم العام للفرعين (0993861646)</span>
-        <span>مراسلة ‹</span>
-      </a>
-
-      <div class="section-title"><span>تابعونا على مواقع التواصل</span></div>
-      <a id="linkWhatsappChannel" href="https://whatsapp.com" target="_blank" class="contact-btn">
-        <span>📢 قناة الواتساب الرسمية</span>
-        <span>انضمام ‹</span>
-      </a>
-      <a id="linkFacebook" href="https://facebook.com" target="_blank" class="contact-btn">
-        <span>🔵 صفحتنا على فيسبوك</span>
-        <span>زيارة ‹</span>
-      </a>
-      <a id="linkInstagram" href="https://instagram.com" target="_blank" class="contact-btn">
-        <span>🟣 حسابنا على إنستغرام</span>
-        <span>زيارة ‹</span>
-      </a>
-
-      <div class="section-title"><span>المنتجات المحفوظة بالمفضلة</span></div>
-      <div class="products-grid" id="favGrid"></div>
-    </section>
-
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-view="home" onclick="switchTab('home')">
-      <span class="ico">🏠</span>
-      <span>الرئيسية</span>
-    </button>
-    <button class="nav-item" data-view="store" onclick="switchTab('store')">
-      <span class="ico">🛍️</span>
-      <span>المتجر</span>
-    </button>
-    <button class="nav-item" data-view="offers" onclick="switchTab('offers')">
-      <span class="ico">🏷️</span>
-      <span>العروض</span>
-    </button>
-    <button class="nav-item" data-view="contact" onclick="switchTab('contact')">
-      <span class="ico">📞</span>
-      <span>تواصل معنا</span>
-    </button>
-  </nav>
-
-  <script>
-    function hideSplashNow() {
-      var sp = document.getElementById("splash");
-      if (sp) sp.classList.add("hide");
+<script>
+setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("hide")},900);
+var CONFIG={waWomen:"963968019682",waKids:"963982450217",waGeneral:"963993861646"};
+var CATEGORIES={
+  women:{waKey:"women",subs:["الكل","فساتين","كنزات","أطقم","إسدال","بيجامات","عبايات","مانطو / مانطيات","شالات","داخليات","تياب سهرة"]},
+  men:{waKey:"general",subs:["الكل","بيجامات","داخلي"]},
+  kids:{waKey:"kids",subs:["الكل","بناتي","ولادي","ديارة"],ages:["الكل","محير","وسط","بيبي"],girlTypes:["الكل","فساتين","أطقم","كنزات","بناطرين","داخلي"],boyTypes:["الكل","كنزات","بناطرين","أطقم","داخلي"]},
+  linens:{waKey:"kids",subs:["الكل","شراشف","ملاحف","أطقم سرير","حرامات","مناشف","بشاكير"]}
+};
+var PRODUCTS=[
+  {id:1,cat:"women",sub:"فساتين",title:"فستان نسائي أنيق",desc:"قماش مريح وتصميم عصري",emoji:"👗",image:"",featured:true},
+  {id:2,cat:"women",sub:"كنزات",title:"كنزة نسائية ناعمة",desc:"خامة ممتازة وألوان متعددة",emoji:"👚",image:""},
+  {id:3,cat:"women",sub:"أطقم",title:"طقم نسائي متكامل",desc:"عملي وأنيق لجميع الأوقات",emoji:"🧥",image:"",featured:true},
+  {id:4,cat:"women",sub:"إسدال",title:"إسدال صلاة وخروج",desc:"قماش بارد ومريح باللبس",emoji:"🧕",image:""},
+  {id:5,cat:"women",sub:"بيجامات",title:"بيجامة نسائية قطنية",desc:"نعومة عالية ومقاسات كاملة",emoji:"👚",image:""},
+  {id:6,cat:"women",sub:"عبايات",title:"عباية نسائية راقية",desc:"تفصيل مرتب وخامة فاخرة",emoji:"👘",image:""},
+  {id:7,cat:"women",sub:"مانطو / مانطيات",title:"مانطو نسائي حديث",desc:"قصة أنيقة تناسب كل الأذواق",emoji:"🧥",image:""},
+  {id:8,cat:"women",sub:"شالات",title:"شالات نسائية منوعة",desc:"خامات ثابتة وألوان جذابة",emoji:"🧣",image:""},
+  {id:9,cat:"women",sub:"داخليات",title:"داخليات نسائية قطنية",desc:"جودة عالية وراحة تامة",emoji:"✨",image:""},
+  {id:10,cat:"women",sub:"تياب سهرة",title:"فستان سهرة مميز",desc:"تصميم راقٍ للمناسبات والسهرات",emoji:"✨",image:""},
+  {id:11,cat:"men",sub:"بيجامات",title:"بيجامة رجالية قطنية",desc:"قماش مريح ومقاسات متنوعة",emoji:"👕",image:"",featured:true},
+  {id:12,cat:"men",sub:"داخلي",title:"ألبسة داخلية رجالية",desc:"قطن صافي وجودة ممتازة",emoji:"🩲",image:""},
+  {id:13,cat:"kids",sub:"بناتي",age:"محير",type:"فساتين",title:"فستان بناتي محير",desc:"موديل أنيق لأعمار المحير",emoji:"👗",image:""},
+  {id:14,cat:"kids",sub:"بناتي",age:"وسط",type:"أطقم",title:"طقم بناتي وسط",desc:"ألوان مبهجة وخامة مريحة",emoji:"👚",image:""},
+  {id:15,cat:"kids",sub:"بناتي",age:"بيبي",type:"كنزات",title:"كنزة بناتي بيبي",desc:"قطن ناعم لطيف على البشرة",emoji:"🧸",image:""},
+  {id:16,cat:"kids",sub:"بناتي",age:"وسط",type:"بناطرين",title:"بنطرون بناتي عملي",desc:"قصة مريحة وجودة عالية",emoji:"👖",image:""},
+  {id:17,cat:"kids",sub:"بناتي",age:"محير",type:"داخلي",title:"داخلي بناتي قطني",desc:"متوفر لجميع المقاسات",emoji:"🎀",image:""},
+  {id:18,cat:"kids",sub:"ولادي",age:"محير",type:"أطقم",title:"طقم ولادي محير",desc:"تصميم شبابي وخامة متينة",emoji:"👦",image:"",featured:true},
+  {id:19,cat:"kids",sub:"ولادي",age:"وسط",type:"كنزات",title:"كنزة ولادي وسط",desc:"ألوان حديثة وقماش مريح",emoji:"👕",image:""},
+  {id:20,cat:"kids",sub:"ولادي",age:"بيبي",type:"بناطرين",title:"بنطرون ولادي بيبي",desc:"مريح للحركة واللعب",emoji:"👖",image:""},
+  {id:21,cat:"kids",sub:"ولادي",age:"وسط",type:"داخلي",title:"داخلي ولادي قطن",desc:"جودة ممتازة ومقاسات كاملة",emoji:"👕",image:""},
+  {id:22,cat:"kids",sub:"ديارة",age:"بيبي",type:"أطقم",title:"طقم ديارة مواليد كامل",desc:"تجهيز متكامل للمواليد الجدد",emoji:"🍼",image:""},
+  {id:23,cat:"linens",sub:"شراشف",title:"شرشف سرير قطني",desc:"نسيج ناعم وثبات بالألوان",emoji:"🛏️",image:""},
+  {id:24,cat:"linens",sub:"ملاحف",title:"ملحفة سرير فاخرة",desc:"خامة مريحة وتصاميم هادئة",emoji:"🛏️",image:""},
+  {id:25,cat:"linens",sub:"أطقم سرير",title:"طقم سرير متكامل",desc:"نقشات عصرية وجودة تدوم",emoji:"🛌",image:""},
+  {id:26,cat:"linens",sub:"حرامات",title:"حرام ناعم ودافئ",desc:"ملمس مخملي وأوزان متنوعة",emoji:"🧶",image:""},
+  {id:27,cat:"linens",sub:"مناشف",title:"مناشف قطنية عالية الامتصاص",desc:"نعومة فائقة وألوان متعددة",emoji:"🧖",image:""},
+  {id:28,cat:"linens",sub:"بشاكير",title:"بشكير حمام فاخر",desc:"مقاس كبير وخامة قطنية ممتازة",emoji:"🛁",image:""}
+];
+var favs=[];try{favs=JSON.parse(localStorage.getItem("nhs_favs")||"[]")}catch(e){}
+var st={main:"women",sub:"الكل",age:"الكل",type:"الكل",favs:favs};
+function switchTab(v){
+  document.querySelectorAll(".view").forEach(function(el){el.classList.remove("active")});
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll(".nitem").forEach(function(el){el.classList.toggle("active",el.dataset.view===v)});
+  if(v==="contact")renderFavs();
+  window.scrollTo(0,0);
+}
+function goCategory(c){selectMainCat(c);switchTab("store")}
+function selectMainCat(c){
+  st.main=c;st.sub="الكل";st.age="الكل";st.type="الكل";
+  document.querySelectorAll(".tab").forEach(function(el){el.classList.toggle("active",el.dataset.cat===c)});
+  renderStore();
+}
+function renderBars(){
+  var c=CATEGORIES[st.main];
+  document.getElementById("subCatBar").innerHTML=c.subs.map(function(s){return'<button class="chip '+(st.sub===s?"active":"")+'" onclick="st.sub=\''+s+'\';st.type=\'الكل\';renderStore()">'+s+'</button>'}).join("");
+  var box=document.getElementById("kidsExtraBox");
+  if(st.main==="kids"){
+    box.style.display="block";
+    document.getElementById("kidsAgeBar").innerHTML=c.ages.map(function(a){return'<button class="chip '+(st.age===a?"active":"")+'" onclick="st.age=\''+a+'\';renderStore()">'+a+'</button>'}).join("");
+    var tb=document.getElementById("kidsTypeBar"),tl=document.getElementById("kidsTypeLabel");
+    if(st.sub==="بناتي"||st.sub==="ولادي"){
+      tl.style.display="block";tb.style.display="flex";
+      var list=st.sub==="بناتي"?c.girlTypes:c.boyTypes;
+      tb.innerHTML=list.map(function(t){return'<button class="chip '+(st.type===t?"active":"")+'" onclick="st.type=\''+t+'\';renderStore()">'+t+'</button>'}).join("");
+    }else{tl.style.display="none";tb.style.display="none"}
+  }else box.style.display="none";
+}
+function renderStore(){
+  renderBars();
+  var list=PRODUCTS.filter(function(p){
+    if(p.cat!==st.main)return false;
+    if(st.sub!=="الكل"&&p.sub!==st.sub)return false;
+    if(st.main==="kids"){
+      if(st.age!=="الكل"&&p.age&&p.age!==st.age)return false;
+      if((st.sub==="بناتي"||st.sub==="ولادي")&&st.type!=="الكل"&&p.type!==st.type)return false;
     }
-    setTimeout(hideSplashNow, 1300);
-
-    var CONFIG = {
-      waWomen: "963968019682",
-      waKids: "963982450217",
-      waGeneral: "963993861646"
-    };
-
-    var CATEGORIES = {
-      women: {
-        label: "نسائي",
-        waKey: "women",
-        subs: [
-          "الكل",
-          "فساتين",
-          "كنزات",
-          "أطقم",
-          "إسدال",
-          "بيجامات",
-          "عبايات",
-          "مانطو / مانطيات",
-          "شالات",
-          "داخليات",
-          "تياب سهرة"
-        ]
-      },
-      men: {
-        label: "رجالي",
-        waKey: "general",
-        subs: ["الكل", "بيجامات", "داخلي"]
-      },
-      kids: {
-        label: "أطفال وديارة",
-        waKey: "kids",
-        subs: ["الكل", "بناتي", "ولادي", "ديارة"],
-        ages: ["الكل", "محير", "وسط", "بيبي"],
-        girlTypes: ["الكل", "فساتين", "أطقم", "كنزات", "بناطرين", "داخلي"],
-        boyTypes: ["الكل", "كنزات", "بناطرين", "أطقم", "داخلي"]
-      },
-      linens: {
-        label: "بياضات",
-        waKey: "kids",
-        subs: ["الكل", "شراشف", "ملاحف", "أطقم سرير", "حرامات", "مناشف", "بشاكير"]
-      }
-    };
-
-    var PRODUCTS = [
-      { id: 1, cat: "women", sub: "فساتين", title: "فستان نسائي أنيق", desc: "قماش مريح وتصميم عصري", emoji: "👗", image: "", featured: true },
-      { id: 2, cat: "women", sub: "كنزات", title: "كنزة نسائية ناعمة", desc: "خامة ممتازة وألوان متعددة", emoji: "👚", image: "" },
-      { id: 3, cat: "women", sub: "أطقم", title: "طقم نسائي متكامل", desc: "عملي وأنيق لجميع الأوقات", emoji: "🧥", image: "", featured: true },
-      { id: 4, cat: "women", sub: "إسدال", title: "إسدال صلاة وخروج", desc: "قماش بارد ومريح باللبس", emoji: "🧕", image: "" },
-      { id: 5, cat: "women", sub: "بيجامات", title: "بيجامة نسائية قطنية", desc: "نعومة عالية ومقاسا
+    return true;
+  });
+  document.getElementById("storeGrid").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">لا توجد قطع معروضة ضمن هذا التحديد، راسلنا على واتساب للاستفسار.</div>';
+}
+function cardHTML(p){
+  var saved=st.favs.indexOf(p.id)!==-1,wk=CATEGORIES[p.cat].waKey;
+  var tag=[p.sub,p.age,p.type].filter(Boolean).join(" • ");
+  var msg="مرحباً متجر نور الهدى صفوان، أود الاستفسار عن: "+p.title+" ("+tag+")";
+  var th=p.image?'<img src="'+p.image+'" onerror="this.style.display=\'none\'">':'<div style="font-size:2.2rem">'+p.emoji+'</div><small style="color:var(--pd);font-weight:700">'+tag+'</small>';
+  return'<div class="card"><div class="thumb"><span class="tag">'+p.sub+'</span>'+th+'</div><div class="cbody"><div class="ctitle">'+p.title+'</div><div class="cmeta">'+p.desc+'</div><div class="acts"><button class="bwa" onclick="openWhatsApp(\''+wk+'\',\''+msg+'\')">استفسار واتساب</button><button class="bfav '+(saved?"saved":"")+'" onclick="toggleFav('+p.id+')">♥</button></div></div></div>';
+}
+function toggleFav(id){
+  var i=st.favs.indexOf(id);i!==-1?st.favs.splice(i,1):st.favs.push(id);
+  try{localStorage.setItem("nhs_favs",JSON.stringify(st.favs))}catch(e){}
+  document.getElementById("favCount").textContent=st.favs.length;
+  renderFeatured();renderStore();renderFavs();
+}
+function renderFeatured(){document.getElementById("featuredGrid").innerHTML=PRODUCTS.filter(function(p){return p.featured}).map(cardHTML).join("")}
+function renderFavs(){
+  var list=PRODUCTS.filter(function(p){return st.favs.indexOf(p.id)!==-1});
+  document.getElementById("favGrid").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">لا توجد منتجات محفوظة بالمفضلة بعد.</div>';
+}
+function openWhatsApp(wk,txt){
+  var ph=wk==="women"?CONFIG.waWomen:(wk==="kids"?CONFIG.waKids:CONFIG.waGeneral);
+  window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(txt),"_blank");
+}
+renderFeatured();renderStore();document.getElementById("favCount").textContent=st.favs.length;
+</script>
+</body>
+</html>
