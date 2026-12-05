@@ -39,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* شاشة الترحيب Splash Screen */
     #splash {
       position: fixed;
       inset: 0;
@@ -51,29 +50,25 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     #splash.hide {
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
     }
     #splash img {
-      width: 145px;
-      height: 145px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid var(--gold);
       box-shadow: 0 12px 30px rgba(184, 29, 101, 0.18);
-      margin-bottom: 18px;
-      animation: pulseLogo 1.4s ease-in-out infinite alternate;
-    }
-    @keyframes pulseLogo {
-      from { transform: scale(0.97); }
-      to { transform: scale(1.03); }
+      margin-bottom: 16px;
     }
     #splash h1 {
       color: var(--primary-dark);
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
     }
     #splash p {
@@ -83,7 +78,6 @@
       margin-top: 4px;
     }
 
-    /* الشريط العلوي */
     .topbar {
       position: sticky;
       top: 0;
@@ -116,7 +110,7 @@
     }
     .brand-text span {
       font-size: 0.72rem;
-      opacity: 0.9;
+      opacity: 0.92;
       display: block;
     }
     .top-actions {
@@ -152,7 +146,6 @@
       padding: 0 4px;
     }
 
-    /* الحاوية الرئيسية */
     .container {
       max-width: 680px;
       margin: 0 auto;
@@ -163,14 +156,8 @@
     }
     .view.active {
       display: block;
-      animation: fadeIn 0.25s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* بانر الرئيسية */
     .hero-card {
       background: linear-gradient(135deg, #fff, var(--primary-light));
       border: 1px solid #f3d2e2;
@@ -178,7 +165,7 @@
       padding: 16px;
       text-align: center;
       margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
     .hero-card h3 {
       color: var(--primary-dark);
@@ -201,7 +188,6 @@
       font-weight: 700;
     }
 
-    /* شبكة الأقسام الرئيسية */
     .section-title {
       font-size: 1rem;
       font-weight: 800;
@@ -224,11 +210,7 @@
       padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
-    }
-    .main-cat-box:active {
-      transform: scale(0.97);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
     }
     .main-cat-box .emoji {
       font-size: 2rem;
@@ -245,7 +227,6 @@
       color: var(--muted);
     }
 
-    /* تبويبات المتجر والفلاتر */
     .store-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -314,7 +295,6 @@
       display: block;
     }
 
-    /* شبكة المنتجات (كرتين جنب بعض) */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -327,7 +307,7 @@
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
     }
     .product-thumb {
       width: 100%;
@@ -420,7 +400,6 @@
       background: #fff1f2;
     }
 
-    /* منشورات العروض */
     .post-card {
       background: #fff;
       border-radius: 16px;
@@ -446,7 +425,6 @@
       margin-bottom: 10px;
     }
 
-    /* صفحة التواصل */
     .contact-btn {
       display: flex;
       align-items: center;
@@ -467,7 +445,6 @@
       color: #126e34;
     }
 
-    /* الشريط السفلي الثابت */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -479,7 +456,7 @@
       grid-template-columns: repeat(4, 1fr);
       padding: 6px 0 8px;
       z-index: 200;
-      box-shadow: 0 -3px 14px rgba(0,0,0,0.05);
+      box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.05);
     }
     .nav-item {
       border: none;
@@ -514,17 +491,15 @@
 </head>
 <body>
 
-  <!-- شاشة الترحيب -->
   <div id="splash">
-    <img src="logo.jpg" alt="نور الهدى صفوان" />
+    <img src="logo.jpg" alt="نور الهدى صفوان" onerror="this.style.display='none'" />
     <h1>نور الهدى صفوان</h1>
     <p>Nour Al-Houda Safwan</p>
   </div>
 
-  <!-- الشريط العلوي -->
   <header class="topbar">
     <div class="brand">
-      <img src="logo.jpg" alt="الشعار" />
+      <img src="logo.jpg" alt="الشعار" onerror="this.style.display='none'" />
       <div class="brand-text">
         <h2>نور الهدى صفوان</h2>
         <span>حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
@@ -540,7 +515,6 @@
 
   <main class="container">
 
-    <!-- 1. الرئيسية -->
     <section id="view-home" class="view active">
       <div class="hero-card">
         <h3>أهلاً بكم في متجر نور الهدى صفوان</h3>
@@ -582,7 +556,6 @@
       <div class="products-grid" id="featuredGrid"></div>
     </section>
 
-    <!-- 2. المتجر والأقسام الفرعية -->
     <section id="view-store" class="view">
       <div class="store-tabs">
         <button class="store-tab active" data-cat="women" onclick="selectMainCat('women')">نسائي</button>
@@ -591,10 +564,8 @@
         <button class="store-tab" data-cat="linens" onclick="selectMainCat('linens')">بياضات</button>
       </div>
 
-      <!-- التصنيفات الفرعية -->
       <div class="sub-scroll" id="subCatBar"></div>
 
-      <!-- فلاتر إضافية خاصة بقسم الأطفال (العمر + النوع) -->
       <div class="extra-filters" id="kidsExtraBox" style="display:none;">
         <span class="extra-label">الفئة العمرية:</span>
         <div class="sub-scroll" id="kidsAgeBar" style="padding-bottom:6px;"></div>
@@ -605,7 +576,6 @@
       <div class="products-grid" id="storeGrid"></div>
     </section>
 
-    <!-- 3. العروض والتحديثات -->
     <section id="view-offers" class="view">
       <div class="section-title"><span>عروض وتشكيلات الموسم</span></div>
       <div class="post-card">
@@ -628,7 +598,6 @@
       </div>
     </section>
 
-    <!-- 4. تواصل معنا والمفضلة -->
     <section id="view-contact" class="view">
       <div class="section-title"><span>أرقام التواصل المباشر (واتساب)</span></div>
 
@@ -646,15 +615,15 @@
       </a>
 
       <div class="section-title"><span>تابعونا على مواقع التواصل</span></div>
-      <a id="linkWhatsappChannel" href="#" target="_blank" class="contact-btn">
+      <a id="linkWhatsappChannel" href="https://whatsapp.com" target="_blank" class="contact-btn">
         <span>📢 قناة الواتساب الرسمية</span>
         <span>انضمام ‹</span>
       </a>
-      <a id="linkFacebook" href="#" target="_blank" class="contact-btn">
+      <a id="linkFacebook" href="https://facebook.com" target="_blank" class="contact-btn">
         <span>🔵 صفحتنا على فيسبوك</span>
         <span>زيارة ‹</span>
       </a>
-      <a id="linkInstagram" href="#" target="_blank" class="contact-btn">
+      <a id="linkInstagram" href="https://instagram.com" target="_blank" class="contact-btn">
         <span>🟣 حسابنا على إنستغرام</span>
         <span>زيارة ‹</span>
       </a>
@@ -665,7 +634,6 @@
 
   </main>
 
-  <!-- الشريط السفلي -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-view="home" onclick="switchTab('home')">
       <span class="ico">🏠</span>
@@ -686,20 +654,19 @@
   </nav>
 
   <script>
-    const CONFIG = {
+    function hideSplashNow() {
+      var sp = document.getElementById("splash");
+      if (sp) sp.classList.add("hide");
+    }
+    setTimeout(hideSplashNow, 1300);
+
+    var CONFIG = {
       waWomen: "963968019682",
       waKids: "963982450217",
-      waGeneral: "963993861646",
-      whatsappChannel: "https://whatsapp.com",
-      facebook: "https://facebook.com",
-      instagram: "https://instagram.com"
+      waGeneral: "963993861646"
     };
 
-    document.getElementById("linkWhatsappChannel").href = CONFIG.whatsappChannel;
-    document.getElementById("linkFacebook").href = CONFIG.facebook;
-    document.getElementById("linkInstagram").href = CONFIG.instagram;
-
-    const CATEGORIES = {
+    var CATEGORIES = {
       women: {
         label: "نسائي",
         waKey: "women",
@@ -725,4 +692,21 @@
       kids: {
         label: "أطفال وديارة",
         waKey: "kids",
-        subs: ["الكل", "بنات
+        subs: ["الكل", "بناتي", "ولادي", "ديارة"],
+        ages: ["الكل", "محير", "وسط", "بيبي"],
+        girlTypes: ["الكل", "فساتين", "أطقم", "كنزات", "بناطرين", "داخلي"],
+        boyTypes: ["الكل", "كنزات", "بناطرين", "أطقم", "داخلي"]
+      },
+      linens: {
+        label: "بياضات",
+        waKey: "kids",
+        subs: ["الكل", "شراشف", "ملاحف", "أطقم سرير", "حرامات", "مناشف", "بشاكير"]
+      }
+    };
+
+    var PRODUCTS = [
+      { id: 1, cat: "women", sub: "فساتين", title: "فستان نسائي أنيق", desc: "قماش مريح وتصميم عصري", emoji: "👗", image: "", featured: true },
+      { id: 2, cat: "women", sub: "كنزات", title: "كنزة نسائية ناعمة", desc: "خامة ممتازة وألوان متعددة", emoji: "👚", image: "" },
+      { id: 3, cat: "women", sub: "أطقم", title: "طقم نسائي متكامل", desc: "عملي وأنيق لجميع الأوقات", emoji: "🧥", image: "", featured: true },
+      { id: 4, cat: "women", sub: "إسدال", title: "إسدال صلاة وخروج", desc: "قماش بارد ومريح باللبس", emoji: "🧕", image: "" },
+      { id: 5, cat: "women", sub: "بيجامات", title: "بيجامة نسائية قطنية", desc: "نعومة عالية ومقاسا
