@@ -5,6 +5,7 @@
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#fff8fb",
   "theme_color": "#d61c78",
   "icons": [
