@@ -37,8 +37,8 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
 .cat-box .em{font-size:1.9rem;display:block;margin-bottom:5px}
 .cat-box h4{color:var(--pd);font-size:.95rem}
 .cat-box span{font-size:.73rem;color:var(--m)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#fff;padding:5px;border-radius:13px;border:1px solid var(--b);margin-bottom:9px}
-.tab{border:none;background:transparent;padding:8px 3px;border-radius:9px;font-size:.78rem;font-weight:700;color:var(--m);cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#fff;padding:5px;border-radius:13px;border:1px solid var(--b);margin-bottom:9px}
+.tab{border:none;background:transparent;padding:8px 2px;border-radius:9px;font-size:.73rem;font-weight:700;color:var(--m);cursor:pointer;white-space:nowrap}
 .tab.active{background:var(--p);color:#fff}
 .scroll{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 9px;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
@@ -107,15 +107,16 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
   <section id="view-home" class="view active">
     <div class="hero">
       <h3>أهلاً بكم في متجر نور الهدى صفوان</h3>
-      <p>تشكيلة متكاملة من الألبسة النسائية والرجالية وألبسة الأطفال والديارة والبياضات</p>
+      <p>تشكيلة متكاملة من الألبسة النسائية والرجالية والأطفال والديارة والبياضات</p>
       <span class="pill">📍 حمص - تلبيسة - المشجر الجنوبي - مجمع السلام</span>
     </div>
     <div class="stitle"><span>تصفح حسب القسم</span><small style="color:var(--p);cursor:pointer" onclick="switchTab('store')">عرض الكل ‹</small></div>
     <div class="cats-grid">
       <div class="cat-box" onclick="goCategory('women')"><span class="em">👗</span><h4>نسائي</h4><span>فساتين، أطقم، مانطو، بيجامات...</span></div>
       <div class="cat-box" onclick="goCategory('men')"><span class="em">👔</span><h4>رجالي</h4><span>بيجامات وداخلي رجالي</span></div>
-      <div class="cat-box" onclick="goCategory('kids')"><span class="em">🧸</span><h4>أطفال وديارة</h4><span>ولادي، بناتي، محير، وسط، بيبي</span></div>
-      <div class="cat-box" onclick="goCategory('linens')"><span class="em">🛏️</span><h4>بياضات</h4><span>شراشف، ملاحف، أطقم سرير، حرامات...</span></div>
+      <div class="cat-box" onclick="goCategory('kids')"><span class="em">🧸</span><h4>أطفال</h4><span>ولادي، بناتي، محير، وسط، بيبي</span></div>
+      <div class="cat-box" onclick="goCategory('diara')"><span class="em">🍼</span><h4>ديارة</h4><span>افرولات، بربتوز، رشقة، لفلافة...</span></div>
+      <div class="cat-box" style="grid-column:1/-1" onclick="goCategory('linens')"><span class="em">🛏️</span><h4>بياضات</h4><span>شراشف، ملاحف، أطقم سرير، حرامات...</span></div>
     </div>
     <div class="stitle"><span>وصل حديثاً</span></div>
     <div class="grid" id="featuredGrid"></div>
@@ -125,12 +126,13 @@ body{background:var(--bg);color:var(--t);padding-bottom:76px}
     <div class="tabs">
       <button type="button" class="tab active" data-cat="women" onclick="selectMainCat('women')">نسائي</button>
       <button type="button" class="tab" data-cat="men" onclick="selectMainCat('men')">رجالي</button>
-      <button type="button" class="tab" data-cat="kids" onclick="selectMainCat('kids')">أطفال وديارة</button>
+      <button type="button" class="tab" data-cat="kids" onclick="selectMainCat('kids')">أطفال</button>
+      <button type="button" class="tab" data-cat="diara" onclick="selectMainCat('diara')">ديارة</button>
       <button type="button" class="tab" data-cat="linens" onclick="selectMainCat('linens')">بياضات</button>
     </div>
     <div class="scroll" id="subCatBar"></div>
     <div class="extra" id="kidsExtraBox" style="display:none">
-      <span class="elabel">الفئة العمرية / الديارة:</span>
+      <span class="elabel">الفئة العمرية:</span>
       <div class="scroll" id="kidsAgeBar"></div>
       <span class="elabel" id="kidsTypeLabel">نوع القطعة:</span>
       <div class="scroll" id="kidsTypeBar"></div>
@@ -187,11 +189,14 @@ var CATEGORIES={
   men:{waKey:"general",subs:["الكل","بيجامات","داخلي"]},
   kids:{
     waKey:"kids",
-    subs:["الكل","بناتي","ولادي","ديارة"],
-    ages:["الكل","محير","وسط","بيبي","ديارة","بلا ديارة"],
+    subs:["الكل","بناتي","ولادي"],
+    ages:["الكل","محير","وسط","بيبي"],
     girlTypes:["الكل","بيجامات","فساتين","أطقم","كنزات","بناطرين","داخلي"],
-    boyTypes:["الكل","بيجامات","كنزات","بناطرين","أطقم","داخلي"],
-    diaraTypes:["الكل","بيجامات","افرولات","بيجامات داخليه","بربتوز","داخلي","رشقة","لفلافة","حقيبة","طقم","حرام","مفرش"]
+    boyTypes:["الكل","بيجامات","كنزات","بناطرين","أطقم","داخلي"]
+  },
+  diara:{
+    waKey:"kids",
+    subs:["الكل","بيجامات","افرولات","بيجامات داخليه","بربتوز","داخلي","رشقة","لفلافة","حقيبة","طقم","حرام","مفرش"]
   },
   linens:{waKey:"kids",subs:["الكل","شراشف","ملاحف","أطقم سرير","حرامات","مناشف","بشاكير"]}
 };
@@ -217,7 +222,7 @@ var FALLBACK_PRODUCTS=[
   {id:19,cat:"kids",sub:"ولادي",age:"وسط",type:"كنزات",title:"كنزة ولادي وسط",desc:"ألوان حديثة وقماش مريح",emoji:"👕",image:""},
   {id:20,cat:"kids",sub:"ولادي",age:"بيبي",type:"بناطرين",title:"بنطرون ولادي بيبي",desc:"مريح للحركة واللعب",emoji:"👖",image:""},
   {id:21,cat:"kids",sub:"ولادي",age:"وسط",type:"داخلي",title:"داخلي ولادي قطن",desc:"جودة ممتازة ومقاسات كاملة",emoji:"👕",image:""},
-  {id:22,cat:"kids",sub:"ديارة",age:"ديارة",type:"طقم",title:"طقم ديارة مواليد كامل",desc:"تجهيز متكامل للمواليد الجدد",emoji:"🍼",image:""},
+  {id:22,cat:"diara",sub:"طقم",title:"طقم ديارة مواليد كامل",desc:"تجهيز متكامل للمواليد الجدد",emoji:"🍼",image:""},
   {id:23,cat:"linens",sub:"شراشف",title:"شرشف سرير قطني",desc:"نسيج ناعم وثبات بالألوان",emoji:"🛏️",image:""},
   {id:24,cat:"linens",sub:"ملاحف",title:"ملحفة سرير فاخرة",desc:"خامة مريحة وتصاميم هادئة",emoji:"🛏️",image:""},
   {id:25,cat:"linens",sub:"أطقم سرير",title:"طقم سرير متكامل",desc:"نقشات عصرية وجودة تدوم",emoji:"🛌",image:""},
@@ -238,28 +243,23 @@ function mapMainCat(raw){
   var v=normAr(raw);
   if(["women","نسائي","النسائي"].indexOf(v)!==-1)return"women";
   if(["men","رجالي","الرجالي"].indexOf(v)!==-1)return"men";
-  if(["kids","اطفال","اطفال ودياره","ولادي","صبي","صبياني","بناتي","بنت","دياره"].indexOf(v)!==-1)return"kids";
+  if(["diara","دياره"].indexOf(v)!==-1)return"diara";
+  if(["kids","اطفال","ولادي","صبي","صبياني","بناتي","بنت"].indexOf(v)!==-1)return"kids";
   if(["linens","بياضات","البياضات"].indexOf(v)!==-1)return"linens";
   return"women";
 }
-function mapKidsSub(rawGender,rawAge,rawSub){
+function mapKidsSub(rawGender,rawSub){
   var g=normAr(rawGender);
-  var a=normAr(rawAge);
   var s=normAr(rawSub);
-  if(a==="دياره"||s==="دياره")return"ديارة";
   if(["بناتي","بنت","بنات"].indexOf(g)!==-1||["بناتي","بنت","بنات"].indexOf(s)!==-1)return"بناتي";
   if(["ولادي","صبي","صبياني","اولاد"].indexOf(g)!==-1||["ولادي","صبي","صبياني","اولاد"].indexOf(s)!==-1)return"ولادي";
   return"الكل";
 }
-function mapAge(rawAge,rawSub){
+function mapAge(rawAge){
   var a=normAr(rawAge);
-  var s=normAr(rawSub);
-  var v=a||s;
-  if(v==="محير")return"محير";
-  if(v==="وسط")return"وسط";
-  if(v==="بيبي")return"بيبي";
-  if(v==="دياره")return"ديارة";
-  if(v==="بلا دياره")return"بلا ديارة";
+  if(a==="محير")return"محير";
+  if(a==="وسط")return"وسط";
+  if(a==="بيبي")return"بيبي";
   return(rawAge||"").trim();
 }
 function mapType(rawSub,name){
@@ -337,17 +337,18 @@ function parseCSV(text){
     if(!name&&!img&&!rawMain)continue;
     var cat=mapMainCat(rawMain);
     var type=mapType(rawSub,name);
-    var sub=cat==="kids"?mapKidsSub(rawGender,rawAge,rawSub):(type||rawSub||"الكل");
-    var age=cat==="kids"?mapAge(rawAge,rawSub):"";
+    var sub=cat==="kids"?mapKidsSub(rawGender,rawSub):(type||rawSub||"الكل");
+    var age=cat==="kids"?mapAge(rawAge):"";
+    var rawTypeForDiara=cat==="diara"?(normAr(rawSub)==="طقم"?"طقم":(type||rawSub)):type;
     list.push({
       id:"csv_"+r,
       cat:cat,
       sub:sub,
       gender:rawGender,
       age:age,
-      type:type,
-      title:name||type||sub||"منتج جديد",
-      desc:[rawMain,rawGender,age,type||rawSub].filter(Boolean).join(" • ")||"متوفر في متجر نور الهدى صفوان",
+      type:rawTypeForDiara,
+      title:name||rawTypeForDiara||sub||"منتج جديد",
+      desc:[rawMain,rawGender,age,rawTypeForDiara||rawSub].filter(Boolean).join(" • ")||"متوفر في متجر نور الهدى صفوان",
       emoji:"🛍️",
       image:img,
       featured:r<=6
@@ -391,9 +392,9 @@ function renderBars(){
     box.style.display="block";
     document.getElementById("kidsAgeBar").innerHTML=c.ages.map(function(a){return'<button type="button" class="chip '+(st.age===a?"active":"")+'" onclick="st.age=\''+a+'\';renderStore()">'+a+'</button>'}).join("");
     var tb=document.getElementById("kidsTypeBar"),tl=document.getElementById("kidsTypeLabel");
-    if(st.sub==="بناتي"||st.sub==="ولادي"||st.sub==="ديارة"){
+    if(st.sub==="بناتي"||st.sub==="ولادي"){
       tl.style.display="block";tb.style.display="flex";
-      var list=st.sub==="بناتي"?c.girlTypes:(st.sub==="ولادي"?c.boyTypes:c.diaraTypes);
+      var list=st.sub==="بناتي"?c.girlTypes:c.boyTypes;
       tb.innerHTML=list.map(function(t){return'<button type="button" class="chip '+(st.type===t?"active":"")+'" onclick="st.type=\''+t+'\';renderStore()">'+t+'</button>'}).join("");
     }else{tl.style.display="none";tb.style.display="none"}
   }else box.style.display="none";
@@ -405,7 +406,7 @@ function renderStore(){
     if(st.main==="kids"){
       if(st.sub!=="الكل"&&p.sub!==st.sub)return false;
       if(st.age!=="الكل"&&p.age&&normAr(p.age)!==normAr(st.age))return false;
-      if((st.sub==="بناتي"||st.sub==="ولادي"||st.sub==="ديارة")&&st.type!=="الكل"){
+      if((st.sub==="بناتي"||st.sub==="ولادي")&&st.type!=="الكل"){
         var pType=normAr(p.type||p.sub);
         if(pType!==normAr(st.type))return false;
       }
