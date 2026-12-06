@@ -281,11 +281,13 @@ function mapType(rawSub,name){
     if(n.indexOf("حرام")!==-1)return"حرام";
     if(n.indexOf("طقم")!==-1)return"أطقم";
     if(n.indexOf("عباي")!==-1)return"عبايات";
+    if(n.indexOf("مانطو")!==-1||n.indexOf("مانطيات")!==-1)return"مانطو / مانطيات";
     if(n.indexOf("بنطال")!==-1||n.indexOf("بنطلون")!==-1||n.indexOf("بناطلين")!==-1)return"بناطيل";
     if(n.indexOf("تنور")!==-1||n.indexOf("دواير")!==-1||n.indexOf("داير")!==-1)return"تنانير";
     if(n.indexOf("قميص")!==-1||n.indexOf("قمصان")!==-1)return"قمصان";
     return"";
   }
+  if(t.indexOf("مانطو")!==-1||t.indexOf("مانطيات")!==-1)return"مانطو / مانطيات";
   if(t==="طقم")return"أطقم";
   if(t==="عبايه")return"عبايات";
   if(t==="بنطال"||t==="بناطيل"||t==="بنطلون"||t==="بناطلين")return"بناطيل";
@@ -408,6 +410,17 @@ function renderBars(){
     }else{tl.style.display="none";tb.style.display="none"}
   }else box.style.display="none";
 }
+function matchSubFilter(p,selectedSub){
+  if(selectedSub==="الكل")return true;
+  var a=normAr(p.sub||"");
+  var b=normAr(p.type||"");
+  var t=normAr(p.title||"");
+  var sel=normAr(selectedSub);
+  if(sel.indexOf("مانطو")!==-1){
+    return a.indexOf("مانطو")!==-1||b.indexOf("مانطو")!==-1||t.indexOf("مانطو")!==-1;
+  }
+  return a===sel||b===sel;
+}
 function renderStore(){
   renderBars();
   var list=PRODUCTS.filter(function(p){
@@ -420,7 +433,7 @@ function renderStore(){
         if(pType!==normAr(st.type))return false;
       }
     }else{
-      if(st.sub!=="الكل"&&normAr(p.sub)!==normAr(st.sub)&&normAr(p.type)!==normAr(st.sub))return false;
+      if(!matchSubFilter(p,st.sub))return false;
     }
     return true;
   });
