@@ -185,7 +185,7 @@ var CONFIG={
   csvUrl:"https://docs.google.com/spreadsheets/d/1okctb3sgf0FjA4BIR6T1G_GLSEeRQQhYctquGzUpCpw/export?format=csv&gid=0"
 };
 var CATEGORIES={
-  women:{waKey:"women",subs:["الكل","فساتين","كنزات","أطقم","إسدال","بيجامات","عبايات","مانطو / مانطيات","شالات","داخليات","تياب سهرة"]},
+  women:{waKey:"women",subs:["الكل","فساتين","كنزات","أطقم","إسدال","بيجامات","عبايات","مانطو / مانطيات","شالات","داخليات","تياب سهرة","بناطيل","تنانير","قمصان"]},
   men:{waKey:"general",subs:["الكل","بيجامات","داخلي"]},
   kids:{
     waKey:"kids",
@@ -211,24 +211,27 @@ var FALLBACK_PRODUCTS=[
   {id:8,cat:"women",sub:"شالات",title:"شالات نسائية منوعة",desc:"خامات ثابتة وألوان جذابة",emoji:"🧣",image:""},
   {id:9,cat:"women",sub:"داخليات",title:"داخليات نسائية قطنية",desc:"جودة عالية وراحة تامة",emoji:"✨",image:""},
   {id:10,cat:"women",sub:"تياب سهرة",title:"فستان سهرة مميز",desc:"تصميم راقٍ للمناسبات والسهرات",emoji:"✨",image:""},
-  {id:11,cat:"men",sub:"بيجامات",title:"بيجامة رجالية قطنية",desc:"قماش مريح ومقاسات متنوعة",emoji:"👕",image:"",featured:true},
-  {id:12,cat:"men",sub:"داخلي",title:"ألبسة داخلية رجالية",desc:"قطن صافي وجودة ممتازة",emoji:"🩲",image:""},
-  {id:13,cat:"kids",sub:"بناتي",age:"محير",type:"فساتين",title:"فستان بناتي محير",desc:"موديل أنيق لأعمار المحير",emoji:"👗",image:""},
-  {id:14,cat:"kids",sub:"بناتي",age:"وسط",type:"أطقم",title:"طقم بناتي وسط",desc:"ألوان مبهجة وخامة مريحة",emoji:"👚",image:""},
-  {id:15,cat:"kids",sub:"بناتي",age:"بيبي",type:"كنزات",title:"كنزة بناتي بيبي",desc:"قطن ناعم لطيف على البشرة",emoji:"🧸",image:""},
-  {id:16,cat:"kids",sub:"بناتي",age:"وسط",type:"بناطرين",title:"بنطرون بناتي عملي",desc:"قصة مريحة وجودة عالية",emoji:"👖",image:""},
-  {id:17,cat:"kids",sub:"بناتي",age:"محير",type:"داخلي",title:"داخلي بناتي قطني",desc:"متوفر لجميع المقاسات",emoji:"🎀",image:""},
-  {id:18,cat:"kids",sub:"ولادي",age:"محير",type:"أطقم",title:"طقم ولادي محير",desc:"تصميم شبابي وخامة متينة",emoji:"👦",image:"",featured:true},
-  {id:19,cat:"kids",sub:"ولادي",age:"وسط",type:"كنزات",title:"كنزة ولادي وسط",desc:"ألوان حديثة وقماش مريح",emoji:"👕",image:""},
-  {id:20,cat:"kids",sub:"ولادي",age:"بيبي",type:"بناطرين",title:"بنطرون ولادي بيبي",desc:"مريح للحركة واللعب",emoji:"👖",image:""},
-  {id:21,cat:"kids",sub:"ولادي",age:"وسط",type:"داخلي",title:"داخلي ولادي قطن",desc:"جودة ممتازة ومقاسات كاملة",emoji:"👕",image:""},
-  {id:22,cat:"diara",sub:"طقم",title:"طقم ديارة مواليد كامل",desc:"تجهيز متكامل للمواليد الجدد",emoji:"🍼",image:""},
-  {id:23,cat:"linens",sub:"شراشف",title:"شرشف سرير قطني",desc:"نسيج ناعم وثبات بالألوان",emoji:"🛏️",image:""},
-  {id:24,cat:"linens",sub:"ملاحف",title:"ملحفة سرير فاخرة",desc:"خامة مريحة وتصاميم هادئة",emoji:"🛏️",image:""},
-  {id:25,cat:"linens",sub:"أطقم سرير",title:"طقم سرير متكامل",desc:"نقشات عصرية وجودة تدوم",emoji:"🛌",image:""},
-  {id:26,cat:"linens",sub:"حرامات",title:"حرام ناعم ودافئ",desc:"ملمس مخملي وأوزان متنوعة",emoji:"🧶",image:""},
-  {id:27,cat:"linens",sub:"مناشف",title:"مناشف قطنية عالية الامتصاص",desc:"نعومة فائقة وألوان متعددة",emoji:"🧖",image:""},
-  {id:28,cat:"linens",sub:"بشاكير",title:"بشكير حمام فاخر",desc:"مقاس كبير وخامة قطنية ممتازة",emoji:"🛁",image:""}
+  {id:11,cat:"women",sub:"بناطيل",title:"بنطال نسائي عملي",desc:"قصة مريحة وخامة ممتازة",emoji:"👖",image:""},
+  {id:12,cat:"women",sub:"تنانير",title:"تنورة نسائية أنيقة",desc:"تصميم ناعم ومقاسات متنوعة",emoji:"👗",image:""},
+  {id:13,cat:"women",sub:"قمصان",title:"قميص نسائي حديث",desc:"قماش مريح وألوان جذابة",emoji:"👚",image:""},
+  {id:14,cat:"men",sub:"بيجامات",title:"بيجامة رجالية قطنية",desc:"قماش مريح ومقاسات متنوعة",emoji:"👕",image:"",featured:true},
+  {id:15,cat:"men",sub:"داخلي",title:"ألبسة داخلية رجالية",desc:"قطن صافي وجودة ممتازة",emoji:"🩲",image:""},
+  {id:16,cat:"kids",sub:"بناتي",age:"محير",type:"فساتين",title:"فستان بناتي محير",desc:"موديل أنيق لأعمار المحير",emoji:"👗",image:""},
+  {id:17,cat:"kids",sub:"بناتي",age:"وسط",type:"أطقم",title:"طقم بناتي وسط",desc:"ألوان مبهجة وخامة مريحة",emoji:"👚",image:""},
+  {id:18,cat:"kids",sub:"بناتي",age:"بيبي",type:"كنزات",title:"كنزة بناتي بيبي",desc:"قطن ناعم لطيف على البشرة",emoji:"🧸",image:""},
+  {id:19,cat:"kids",sub:"بناتي",age:"وسط",type:"بناطرين",title:"بنطرون بناتي عملي",desc:"قصة مريحة وجودة عالية",emoji:"👖",image:""},
+  {id:20,cat:"kids",sub:"بناتي",age:"محير",type:"داخلي",title:"داخلي بناتي قطني",desc:"متوفر لجميع المقاسات",emoji:"🎀",image:""},
+  {id:21,cat:"kids",sub:"ولادي",age:"محير",type:"أطقم",title:"طقم ولادي محير",desc:"تصميم شبابي وخامة متينة",emoji:"👦",image:"",featured:true},
+  {id:22,cat:"kids",sub:"ولادي",age:"وسط",type:"كنزات",title:"كنزة ولادي وسط",desc:"ألوان حديثة وقماش مريح",emoji:"👕",image:""},
+  {id:23,cat:"kids",sub:"ولادي",age:"بيبي",type:"بناطرين",title:"بنطرون ولادي بيبي",desc:"مريح للحركة واللعب",emoji:"👖",image:""},
+  {id:24,cat:"kids",sub:"ولادي",age:"وسط",type:"داخلي",title:"داخلي ولادي قطن",desc:"جودة ممتازة ومقاسات كاملة",emoji:"👕",image:""},
+  {id:25,cat:"diara",sub:"طقم",title:"طقم ديارة مواليد كامل",desc:"تجهيز متكامل للمواليد الجدد",emoji:"🍼",image:""},
+  {id:26,cat:"linens",sub:"شراشف",title:"شرشف سرير قطني",desc:"نسيج ناعم وثبات بالألوان",emoji:"🛏️",image:""},
+  {id:27,cat:"linens",sub:"ملاحف",title:"ملحفة سرير فاخرة",desc:"خامة مريحة وتصاميم هادئة",emoji:"🛏️",image:""},
+  {id:28,cat:"linens",sub:"أطقم سرير",title:"طقم سرير متكامل",desc:"نقشات عصرية وجودة تدوم",emoji:"🛌",image:""},
+  {id:29,cat:"linens",sub:"حرامات",title:"حرام ناعم ودافئ",desc:"ملمس مخملي وأوزان متنوعة",emoji:"🧶",image:""},
+  {id:30,cat:"linens",sub:"مناشف",title:"مناشف قطنية عالية الامتصاص",desc:"نعومة فائقة وألوان متعددة",emoji:"🧖",image:""},
+  {id:31,cat:"linens",sub:"بشاكير",title:"بشكير حمام فاخر",desc:"مقاس كبير وخامة قطنية ممتازة",emoji:"🛁",image:""}
 ];
 var PRODUCTS=FALLBACK_PRODUCTS.slice();
 var slideIdx={};
@@ -278,10 +281,16 @@ function mapType(rawSub,name){
     if(n.indexOf("حرام")!==-1)return"حرام";
     if(n.indexOf("طقم")!==-1)return"أطقم";
     if(n.indexOf("عباي")!==-1)return"عبايات";
+    if(n.indexOf("بنطال")!==-1||n.indexOf("بنطلون")!==-1||n.indexOf("بناطلين")!==-1)return"بناطيل";
+    if(n.indexOf("تنور")!==-1||n.indexOf("دواير")!==-1||n.indexOf("داير")!==-1)return"تنانير";
+    if(n.indexOf("قميص")!==-1||n.indexOf("قمصان")!==-1)return"قمصان";
     return"";
   }
   if(t==="طقم")return"أطقم";
   if(t==="عبايه")return"عبايات";
+  if(t==="بنطال"||t==="بناطيل"||t==="بنطلون"||t==="بناطلين")return"بناطيل";
+  if(t==="تنوره"||t==="تنانير"||t==="دواير"||t==="داير")return"تنانير";
+  if(t==="قميص"||t==="قمصان")return"قمصان";
   if(t==="بيجامه"||t==="بيجامات")return"بيجامات";
   if(t==="افرول"||t==="افرولات")return"افرولات";
   if(t==="بيجامه داخليه"||t==="بيجامات داخليه")return"بيجامات داخليه";
