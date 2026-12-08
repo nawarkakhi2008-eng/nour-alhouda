@@ -1,0 +1,72 @@
+name: Build Nour Al-Houda APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install Cordova
+        run: npm install -g cordova
+
+      - name: Create Cordova Project
+        run: |
+          cordova create store-project com.nawarkh.nouralhouda "نور الهدى صفوان"
+          cd store-project
+          cordova platform add android
+
+      - name: Copy Web Files and App Icon
+        run: |
+          cp ./index.html store-project/www/index.html
+          if [ -f ./logo.jpg ]; then
+            cp ./logo.jpg store-project/www/logo.jpg
+          fi
+          if [ -f ./manifest.json ]; then
+            cp ./manifest.json store-project/www/manifest.json
+          fi
+          if [ -f ./sw.js ]; then
+            cp ./sw.js store-project/www/sw.js
+          fi
+          if [ -f ./launchericon-192x192.png ]; then
+            cp ./launchericon-192x192.png store-project/www/launchericon-192x192.png
+          fi
+          if [ -f ./launchericon-512x512.png ]; then
+            cp ./launchericon-512x512.png store-project/www/launchericon-512x512.png
+          fi
+          ICON_SRC=""
+          if [ -f ./logo.jpg ]; then ICON_SRC="./logo.jpg"; elif [ -f ./launchericon-512x512.png ]; then ICON_SRC="./launchericon-512x512.png"; fi
+          if [ -n "$ICON_SRC" ]; then
+            mkdir -p store-project/res/icon/android
+            for size in 36 48 72 96 144 192; do
+              cp "$ICON_SRC" store-project/res/icon/android/icon-${size}.png
+            done
+          fi
+
+      - name: Build Debug APK
+        run: |
+          cd store-project
+          cordova build android
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nour-alhouda-apk
+          path: store-project/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          
