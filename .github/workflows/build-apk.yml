@@ -25,13 +25,13 @@ jobs:
 
       - name: Install Cordova
         run: npm install -g cordova
-
-      - name: Create Cordova Project
+              - name: Create Cordova Project
         run: |
           cordova create store-project com.nawarkh.nouralhouda "نور الهدى صفوان"
           cd store-project
           cordova platform add android
-                - name: Copy Web Files and App Icon
+
+      - name: Copy Web Files and App Icon
         run: |
           cp ./index.html store-project/www/index.html
           [ -f ./logo.jpg ] && cp ./logo.jpg store-project/www/logo.jpg || true
@@ -46,8 +46,7 @@ jobs:
               cp ./logo.jpg "$d/ic_launcher_foreground.png" 2>/dev/null || true
             done
           fi
-
-      - name: Build Debug APK
+                - name: Build Debug APK
         run: |
           cd store-project
           cordova build android
