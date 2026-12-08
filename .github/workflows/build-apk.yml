@@ -35,46 +35,42 @@ jobs:
       - name: Copy Web Files and App Icon
         run: |
           cp ./index.html store-project/www/index.html
-          if [ -f ./logo.jpg ]; then
-            cp ./logo.jpg store-project/www/logo.jpg
-          fi
-          if [ -f ./manifest.json ]; then
-            cp ./manifest.json store-project/www/manifest.json
-          fi
-          if [ -f ./sw.js ]; then
-            cp ./sw.js store-project/www/sw.js
-          fi
-          if [ -f ./launchericon-192x192.png ]; then
-            cp ./launchericon-192x192.png store-project/www/launchericon-192x192.png
-          fi
-          if [ -f ./launchericon-512x512.png ]; then
-            cp ./launchericon-512x512.png store-project/www/launchericon-512x512.png
-          fi
+          if [ -f ./logo.jpg ]; then cp ./logo.jpg store-project/www/logo.jpg; fi
+          if [ -f ./manifest.json ]; then cp ./manifest.json store-project/www/manifest.json; fi
+          if [ -f ./sw.js ]; then cp ./sw.js store-project/www/sw.js; fi
+          if [ -f ./launchericon-192x192.png ]; then cp ./launchericon-192x192.png store-project/www/launchericon-192x192.png; fi
+          if [ -f ./launchericon-512x512.png ]; then cp ./launchericon-512x512.png store-project/www/launchericon-512x512.png; fi
+          python3 - << 'EOF'
+          import glob, os, shutil
 
-          ICON_SRC=""
-          if [ -f ./logo.jpg ]; then ICON_SRC="./logo.jpg"; elif [ -f ./launchericon-512x512.png ]; then ICON_SRC="./launchericon-512x512.png"; fi
+          icon_src = None
+          for candidate in ["./logo.jpg", "./launchericon-512x512.png", "./launchericon-192x192.png"]:
+              if os.path.exists(candidate):
+                  icon_src = candidate
+                  break
 
-          if [ -n "$ICON_SRC" ]; then
-            mkdir -p store-project/res/icon/android
-            for size in 36 48 72 96 144 192; do
-              cp "$ICON_SRC" store-project/res/icon/android/icon-${size}.png
-            done
+          if icon_src:
+              res_dir = "store-project/res/icon/android"
+              os.makedirs(res_dir, exist_ok=True)
+              for size in [36, 48, 72, 96, 144, 192]:
+                  shutil.copyfile(icon_src, os.path.join(res_dir, f"icon-{size}.png"))
 
-            for d in store-project/platforms/android/app/src/main/res/mipmap-*; do
-              if [ -d "$d" ]; then
-                rm -f "$d"/ic_launcher*.png
-                cp "$ICON_SRC" "$d/ic_launcher.png"
-                cp "$ICON_SRC" "$d/ic_launcher_round.png"
-                cp "$ICON_SRC" "$d/ic_launcher_foreground.png"
-              fi
-            done
+              for mip in glob.glob("store-project/platforms/android/app/src/main/res/mipmap-*"):
+                  if os.path.isdir(mip):
+                      for fname in os.listdir(mip):
+                          if fname.startswith("ic_launcher"):
+                              try:
+                                  os.remove(os.path.join(mip, fname))
+                              except OSError:
+                                  pass
+                      for target in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                          shutil.copyfile(icon_src, os.path.join(mip, target))
 
-            node -e '
-              const fs = require("fs");
-              const cfgPath = "store-project/config.xml";
-              let xml = fs.readFileSync(cfgPath, "utf8");
-              xml = xml.replace(/<icon[^>]*\/>/g, "");
-              const icons = `
+              cfg_path = "store-project/config.xml"
+              if os.path.exists(cfg_path):
+                  with open(cfg_path, "r", encoding="utf-8") as f:
+                      xml = f.read()
+                  block = """
     <platform name="android">
       <icon src="res/icon/android/icon-36.png" density="ldpi" />
       <icon src="res/icon/android/icon-48.png" density="mdpi" />
@@ -82,13 +78,13 @@ jobs:
       <icon src="res/icon/android/icon-96.png" density="xhdpi" />
       <icon src="res/icon/android/icon-144.png" density="xxhdpi" />
       <icon src="res/icon/android/icon-192.png" density="xxxhdpi" />
-    </platform>`;
-              if (xml.includes("</widget>")) {
-                xml = xml.replace("</widget>", icons + "\n</widget>");
-                fs.writeFileSync(cfgPath, xml, "utf8");
-              }
-            '
-          fi
+    </platform>
+"""
+                  if "</widget>" in xml:
+                      xml = xml.replace("</widget>", block + "</widget>")
+                      with open(cfg_path, "w", encoding="utf-8") as f:
+                          f.write(xml)
+          EOF
 
       - name: Build Debug APK
         run: |
