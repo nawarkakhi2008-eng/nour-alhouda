@@ -31,60 +31,21 @@ jobs:
           cordova create store-project com.nawarkh.nouralhouda "نور الهدى صفوان"
           cd store-project
           cordova platform add android
-
-      - name: Copy Web Files and App Icon
+                - name: Copy Web Files and App Icon
         run: |
           cp ./index.html store-project/www/index.html
-          if [ -f ./logo.jpg ]; then cp ./logo.jpg store-project/www/logo.jpg; fi
-          if [ -f ./manifest.json ]; then cp ./manifest.json store-project/www/manifest.json; fi
-          if [ -f ./sw.js ]; then cp ./sw.js store-project/www/sw.js; fi
-          if [ -f ./launchericon-192x192.png ]; then cp ./launchericon-192x192.png store-project/www/launchericon-192x192.png; fi
-          if [ -f ./launchericon-512x512.png ]; then cp ./launchericon-512x512.png store-project/www/launchericon-512x512.png; fi
-          python3 - << 'EOF'
-          import glob, os, shutil
-
-          icon_src = None
-          for candidate in ["./logo.jpg", "./launchericon-512x512.png", "./launchericon-192x192.png"]:
-              if os.path.exists(candidate):
-                  icon_src = candidate
-                  break
-
-          if icon_src:
-              res_dir = "store-project/res/icon/android"
-              os.makedirs(res_dir, exist_ok=True)
-              for size in [36, 48, 72, 96, 144, 192]:
-                  shutil.copyfile(icon_src, os.path.join(res_dir, f"icon-{size}.png"))
-
-              for mip in glob.glob("store-project/platforms/android/app/src/main/res/mipmap-*"):
-                  if os.path.isdir(mip):
-                      for fname in os.listdir(mip):
-                          if fname.startswith("ic_launcher"):
-                              try:
-                                  os.remove(os.path.join(mip, fname))
-                              except OSError:
-                                  pass
-                      for target in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
-                          shutil.copyfile(icon_src, os.path.join(mip, target))
-
-              cfg_path = "store-project/config.xml"
-              if os.path.exists(cfg_path):
-                  with open(cfg_path, "r", encoding="utf-8") as f:
-                      xml = f.read()
-                  block = """
-    <platform name="android">
-      <icon src="res/icon/android/icon-36.png" density="ldpi" />
-      <icon src="res/icon/android/icon-48.png" density="mdpi" />
-      <icon src="res/icon/android/icon-72.png" density="hdpi" />
-      <icon src="res/icon/android/icon-96.png" density="xhdpi" />
-      <icon src="res/icon/android/icon-144.png" density="xxhdpi" />
-      <icon src="res/icon/android/icon-192.png" density="xxxhdpi" />
-    </platform>
-"""
-                  if "</widget>" in xml:
-                      xml = xml.replace("</widget>", block + "</widget>")
-                      with open(cfg_path, "w", encoding="utf-8") as f:
-                          f.write(xml)
-          EOF
+          [ -f ./logo.jpg ] && cp ./logo.jpg store-project/www/logo.jpg || true
+          [ -f ./manifest.json ] && cp ./manifest.json store-project/www/manifest.json || true
+          [ -f ./sw.js ] && cp ./sw.js store-project/www/sw.js || true
+          [ -f ./launchericon-192x192.png ] && cp ./launchericon-192x192.png store-project/www/launchericon-192x192.png || true
+          [ -f ./launchericon-512x512.png ] && cp ./launchericon-512x512.png store-project/www/launchericon-512x512.png || true
+          if [ -f ./logo.jpg ]; then
+            for d in store-project/platforms/android/app/src/main/res/mipmap-*; do
+              cp ./logo.jpg "$d/ic_launcher.png" 2>/dev/null || true
+              cp ./logo.jpg "$d/ic_launcher_round.png" 2>/dev/null || true
+              cp ./logo.jpg "$d/ic_launcher_foreground.png" 2>/dev/null || true
+            done
+          fi
 
       - name: Build Debug APK
         run: |
